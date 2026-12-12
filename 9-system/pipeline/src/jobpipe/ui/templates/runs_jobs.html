@@ -1,0 +1,48 @@
+{# The job cards: included in runs.html, and served alone by /runs/jobs (polled).
+   Grouped as the daily run runs them. A fetching job's days list keeps its choice
+   across polls (hx-preserve) and goes with its Start (hx-include). #}
+{% from "icons.html" import icon %}
+<section class="card jobs" id="jobs" aria-labelledby="jobs-title"
+         hx-get="{{ page.href('/runs/jobs', job=selected.job.key if selected else None, was_running=1 if running else None) }}"
+         hx-trigger="{{ poll }}" hx-swap="outerHTML">
+  <h2 id="jobs-title" class="runs-title">Runnable jobs</h2>
+  {% if notice %}
+  <div class="notice error job-notice">{{ notice }}{% if hint %} {{ hint }}{% endif %}</div>
+  {% endif %}
+  {% for state in states %}
+  {% set job = state.job %}
+  {% if job.group and (loop.first or loop.previtem.job.group != job.group) %}
+  <h3 class="job-group">{{ job.group }}</h3>
+  {% endif %}
+  <article class="job-card{{ ' selected' if selected and selected.job.key == job.key }}" data-job="{{ job.key }}">
+    <div class="job-main">
+      <a class="job-title" href="{{ page.href('/runs', job=job.key) }}">{{ job.title }}</a>
+      <div class="job-runtime">
+        {% if state.running %}Running for {{ state.seconds | runs_duration }}{% if state.outside %} (started outside the UI){% endif %}
+        {% elif state.seconds is not none %}Last runtime: {{ state.seconds | runs_duration }}
+        {% else %}Not run yet{% endif %}
+      </div>
+      {% if state.state == "RUNNING" %}<span class="badge green state">RUNNING</span>
+      {% elif state.state == "FAILED" %}<span class="badge red state">FAILED{% if state.code %} {{ state.code }}{% endif %}</span>
+      {% else %}<span class="badge grey state">IDLE</span>{% if state.stopped %} <span class="muted small">stopped</span>{% endif %}{% endif %}
+    </div>
+    <div class="job-buttons">
+      {% if job.days %}
+      <label class="job-days" title="How many days back to fetch. Auto: each fetch's own window (14 days at first, then the days since the last fetch)">
+        <span class="muted small">Days</span>
+        <select name="days" id="days-{{ job.key }}" hx-preserve="true" aria-label="Days to fetch for {{ job.title }}">
+          <option value="">Auto</option>
+          {% for days in day_choices %}<option value="{{ days }}">{{ days }}</option>{% endfor %}
+        </select>
+      </label>
+      {% endif %}
+      <button class="button" hx-post="{{ page.href('/runs/start/' ~ job.key) }}" hx-target="#jobs" hx-swap="outerHTML"
+              {% if job.days %}hx-include="#days-{{ job.key }}"{% endif %}
+              {% if state.running %}disabled{% endif %}>{{ icon("play", 16) }}<span>Start</span></button>
+      <button class="button secondary" hx-post="{{ page.href('/runs/stop/' ~ job.key) }}" hx-target="#jobs" hx-swap="outerHTML"
+              hx-confirm="Stop {{ job.title }}?"
+              {% if not state.running %}disabled{% endif %}><span class="stop-square" aria-hidden="true"></span><span>Stop</span></button>
+    </div>
+  </article>
+  {% endfor %}
+</section>

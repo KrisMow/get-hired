@@ -1,0 +1,10 @@
+{# What the last change said: "Saved to <note>", or the loader's detail and hint. #}
+<div id="settings-notice" class="settings-notice"{% if oob %} hx-swap-oob="true"{% endif %} role="status">
+  {% if notice %}
+  {% if notice.ok %}
+  <span class="saved"><span class="saved-mark" aria-hidden="true">✓</span>{{ notice.text }}</span>
+  {% else %}
+  <div class="notice error">{{ notice.text }}{% if notice.hint %} {{ notice.hint }}{% endif %}</div>
+  {% endif %}
+  {% endif %}
+</div>

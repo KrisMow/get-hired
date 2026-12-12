@@ -1,0 +1,28 @@
+{
+ "attempts": [
+  {
+   "steps": [
+    {
+     "tool": "Bash",
+     "input": {
+      "command": "python -m jobpipe.tools.score_postings --posting-id p-{n}"
+     },
+     "tokens": 200,
+     "result": {
+      "ok": true,
+      "data": {},
+      "checks": [
+       "x"
+      ],
+      "cost_eur": 0.6
+     },
+     "repeat": 3,
+     "sleep": 0.3
+    }
+   ],
+   "summary": {
+    "escalations": []
+   }
+  }
+ ]
+}

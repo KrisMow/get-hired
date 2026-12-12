@@ -1,0 +1,17 @@
+{
+  "frames": [
+    {
+      "url": "http://localhost:8080",
+      "displayName": "Job dashboard",
+      "icon": "briefcase",
+      "hideOnMobile": true,
+      "addRibbonIcon": true,
+      "openInCenter": false,
+      "zoomLevel": 1,
+      "forceIframe": false,
+      "customCss": "",
+      "customJs": ""
+    }
+  ],
+  "padding": 5
+}

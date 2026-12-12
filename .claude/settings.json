@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/.env)",
+      "Edit(**/.env)",
+      "Read(**/2-profile/identity.md)",
+      "Edit(**/2-profile/identity.md)",
+      "Read(**/2-profiles/identity.md)",
+      "Edit(**/2-profiles/identity.md)",
+      "Read(**/2-profiles/*/cv/source/**)",
+      "Edit(**/2-profiles/*/cv/source/**)",
+      "Read(**/2-profiles/*/cv/*.pdf)",
+      "Edit(**/2-profiles/*/cv/*.pdf)",
+      "Read(**/4-outbox/**)",
+      "Edit(**/4-outbox/**)",
+      "Read(**/2-profiles/.uploads/**)",
+      "Edit(**/2-profiles/.uploads/**)"
+    ]
+  }
+}

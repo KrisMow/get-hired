@@ -1,0 +1,10 @@
+/* get-hired: hide the folders you don't need to browse (ADR 0003).
+   Job postings and applications are reached through the Bases in 1-bases;
+   9-system holds the pipeline, its data and logs.
+   To see everything: Settings > Appearance > CSS snippets > turn off
+   "hide-system-folders". The notes stay indexed, so the Bases keep working. */
+.nav-folder:has(> .nav-folder-title[data-path="5-job-postings"]),
+.nav-folder:has(> .nav-folder-title[data-path="6-job-applications"]),
+.nav-folder:has(> .nav-folder-title[data-path="9-system"]) {
+  display: none;
+}

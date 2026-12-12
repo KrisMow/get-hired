@@ -1,0 +1,46 @@
+{% from "icons.html" import icon %}{% from "switch.html" import switch %}
+<section class="card settings-card" id="settings-scoring" aria-labelledby="scoring-title">
+  <div class="card-head">
+    <h2 class="accent" id="scoring-title">{{ icon("target") }} Scoring</h2>
+    {% if page.profiles %}
+    <label class="profile-pick">Profile
+      <select name="scoring" hx-get="/settings/scoring" hx-target="#settings-scoring" hx-swap="outerHTML">
+        {% for profile in page.profiles %}
+        <option value="{{ profile.slug }}"{% if profile.slug == scoring_slug %} selected{% endif %}>{{ profile.slug }}{% if profile.town %} · {{ profile.town }}{% endif %}{% if not profile.enabled %} (paused){% endif %}</option>
+        {% endfor %}
+      </select>
+    </label>
+    {% endif %}
+  </div>
+  {% if scoring_slug %}
+  <div class="setting-row">
+    <label class="setting-label">Score pay<small>Whether pay counts in this Profile's score at all.</small></label>
+    <span class="setting-input">{{ switch(salary_on, "salary.enabled", "/settings/set", {"note": scoring_note, "key": "salary.enabled", "card": "scoring", "scoring": scoring_slug}, "#settings-scoring", "Score pay") }}</span>
+  </div>
+  {% for field in fields %}
+  {% set vals = {"note": scoring_note, "key": field.key, "card": "scoring", "scoring": scoring_slug} %}
+  <div class="setting-row{{ ' off' if field.key.startswith('salary.') and not salary_on }}">
+    <label class="setting-label" for="field-{{ loop.index }}">{{ field.label }}<small>{{ field.help }}</small></label>
+    <span class="setting-input">
+      {% if field.slider %}
+      <input class="slider" type="range" min="0" max="1" step="0.01" value="{{ field.value if field.value is not none else 0 }}"
+             aria-label="{{ field.label }}" tabindex="-1"
+             oninput="this.nextElementSibling.value = this.value"
+             onchange="this.nextElementSibling.dispatchEvent(new Event('change', {bubbles: true}))">
+      {% endif %}
+      <input id="field-{{ loop.index }}" class="number{{ ' wide' if field.unit }}" type="number" name="value" step="{{ '0.01' if field.slider else '50' }}"
+             min="0"{% if field.slider %} max="1"{% endif %} value="{{ field.value if field.value is not none else '' }}"
+             hx-post="/settings/set" hx-trigger="change" hx-vals='{{ vals | tojson }}'
+             hx-target="#settings-scoring" hx-swap="outerHTML">
+      {% if field.unit %}<span class="unit">{{ field.unit }}</span>{% endif %}
+    </span>
+  </div>
+  {% endfor %}
+  {% if not salary_on %}
+  <p class="muted small">Pay is not scored for this Profile: <code>salary.enabled</code> is off in its scoring note.</p>
+  {% endif %}
+  <p class="muted small">Settings note: <a href="{{ page.obsidian(scoring_note) }}">{{ scoring_note }}</a></p>
+  {% else %}
+  <p class="muted">No Profile in 2-profiles/.</p>
+  {% endif %}
+</section>

@@ -1,0 +1,17 @@
+{# Reinstall the schedule (the runner's `schedule` job): the button, then its state,
+   polled while it runs. #}
+<div id="reinstall"{% if reinstall and reinstall.running %} hx-get="/settings/reinstall" hx-trigger="{{ poll or 'every 1s' }}" hx-swap="outerHTML"{% endif %}>
+  {% if refused %}
+  <div class="notice error">{{ refused.text }}{% if refused.hint %} {{ refused.hint }}{% endif %}</div>
+  {% endif %}
+  {% if reinstall and reinstall.running %}
+  <span class="badge amber">Reinstalling the schedule…</span>
+  {% else %}
+  {% if reinstall and reinstall.ok %}
+  <span class="badge green">Schedule reinstalled</span>
+  {% elif reinstall and reinstall.ok is false %}
+  <div class="notice error">Reinstall failed{% if reinstall.code %} ({{ reinstall.code }}){% endif %}.{% if reinstall.detail %} {{ reinstall.detail }}{% endif %}</div>
+  {% endif %}
+  <button class="button amber" hx-post="/settings/reinstall" hx-target="#reinstall" hx-swap="outerHTML">Reinstall the schedule</button>
+  {% endif %}
+</div>

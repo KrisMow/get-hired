@@ -1,0 +1,12 @@
+{# An on/off switch (the .switch of app.css) that posts the opposite of `on` with htmx.
+   `vals`: what it posts besides `value` (for /settings/set: note, key, card).
+
+   {% from "switch.html" import switch %}
+   {{ switch(on, "dry_run", "/settings/set", {"note": run_note, "key": "dry_run",
+             "card": "run"}, "#settings-run", "Dry run") }} #}
+{% macro switch(on, key, post, vals, target, label, swap="outerHTML") -%}
+<button type="button" class="switch" role="switch" aria-checked="{{ 'true' if on else 'false' }}"
+        aria-label="{{ label }}" title="{{ label }}: {{ 'on' if on else 'off' }}" data-key="{{ key }}"
+        hx-post="{{ post }}" hx-vals='{{ dict(vals, value=("false" if on else "true")) | tojson }}'
+        hx-target="{{ target }}" hx-swap="{{ swap }}"></button>
+{%- endmacro %}

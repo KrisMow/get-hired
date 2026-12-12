@@ -1,0 +1,20 @@
+{# The caps of the running or last run: included in runs.html, served alone by /runs/caps (polled). #}
+<section class="caps" id="caps" aria-label="Run caps"
+         hx-get="/runs/caps" hx-trigger="{{ poll }}" hx-swap="outerHTML">
+  {% for cap in caps %}
+  <div class="card cap">
+    <h2>{{ cap.name }} cap</h2>
+    {% if cap.share is not none %}
+    {% set arc = 125.66 %}
+    <svg class="gauge" viewBox="0 0 100 58" aria-hidden="true">
+      <path d="M10 50 A40 40 0 0 1 90 50" class="gauge-track"/>
+      <path d="M10 50 A40 40 0 0 1 90 50" class="gauge-fill" stroke-dasharray="{{ '%.2f' % (cap.share * arc) }} {{ arc }}"/>
+    </svg>
+    {% endif %}
+    <div class="cap-spent">{{ cap.spent if cap.spent is not none else "–" }}</div>
+    <div class="cap-limit">/ {{ cap.limit }}</div>
+    <div class="cap-scope muted small">{{ cap.scope }}</div>
+  </div>
+  {% endfor %}
+  <p class="caps-note muted small">The run's limits, read-only: {{ "this run" if running else "the last run" }}'s spending against them.</p>
+</section>

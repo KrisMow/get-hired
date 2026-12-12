@@ -1,0 +1,75 @@
+# Single source of truth for banned phrases.
+# Used by: application-voice skill self-check AND the pipeline's code QA step
+# (jobpipe.qa, run by the write_draft tool: E502 / E503 / E504). Keep this the only copy.
+# Matching: case-insensitive regex, applied to the full text. `severity: block` fails QA;
+# `severity: warn` is logged and passed on to the writer as a hint, without failing.
+# Exceptions: a phrase is allowed when the full text also matches the given `except` regex.
+
+version: 0.1
+
+fr:
+  - pattern: "je me permets de vous (contacter|écrire|adresser)"
+    severity: block
+  - pattern: "je me permets"
+    severity: warn
+    except: "je me permets de revenir vers vous"
+  - pattern: "(madame,? monsieur|je vous prie d'agréer|veuillez agréer)"
+    severity: block
+  - pattern: "\\bpassionn[ée]e?s?\\b"
+    severity: block
+  - pattern: "\\b(dynamique|rigoureux|rigoureuse|polyvalent[e]?|proactif|proactive)\\b"
+    severity: warn
+  - pattern: "valeur ajoutée"
+    severity: block
+  - pattern: "n'hésitez pas à"
+    severity: block
+  - pattern: "dans l'attente de votre retour"
+    severity: block
+  - pattern: "(très |vraiment )?enthousiaste à l'idée"
+    severity: block
+  - pattern: "en tant que (professionnel|passionné|expert)"
+    severity: block
+  - pattern: "relever (de nouveaux|les) défis"
+    severity: block
+  - pattern: "mettre (à profit|au service) (mes|de votre)"
+    severity: warn
+  - pattern: "ce n'est pas (seulement|uniquement) .{1,60}, c'est"
+    severity: block
+  - pattern: "\\b(innovant[e]?s?|leader dans son domaine|acteur incontournable)\\b"
+    severity: warn
+  - pattern: "\\bH/F\\b"
+    severity: block
+
+en:
+  - pattern: "\\b(passionate|results[- ]driven|self[- ]starter|go[- ]getter|team player)\\b"
+    severity: block
+  - pattern: "i am (thrilled|excited|eager) to"
+    severity: block
+  - pattern: "i('m| am) writing to (express|apply)"
+    severity: block
+  - pattern: "\\b(leverage|synergy|synergies|cutting[- ]edge|game[- ]changer)\\b"
+    severity: block
+  - pattern: "\\b(delve|tapestry|testament to|navigate the complexities)\\b"
+    severity: block
+  - pattern: "not (just|only) .{1,60}, but"
+    severity: block
+  - pattern: "i (believe|feel) (that )?(my|i)"
+    severity: warn
+  - pattern: "(dear sir or madam|to whom it may concern|yours faithfully)"
+    severity: block
+  - pattern: "look forward to hearing from you"
+    severity: warn
+  - pattern: "(in conclusion|in summary|to sum up)"
+    severity: block
+
+structure:
+  # Checked in code, not by regex alone.
+  max_em_dashes: 1
+  max_em_dashes_if_maxlength_under: { maxlength: 300, max: 0 }
+  max_exclamation_marks: 1
+  no_emoji_formats: [direct_email, agency_reply, form_field, follow_up]
+  max_same_sentence_opening: 1        # no two sentences start with the same word
+  # Case-insensitive, after removing the placeholders the Send pack fills
+  # ({{FIRST_NAME}}, {{EMAIL}}…): anything left like {company}, {{COMPANY}}, [NOM], [lien], <NAME>.
+  leftover_template_regex: "(\\{\\{?[a-z_]+\\}?\\}|\\[[\\w ]+\\]|<[\\w]+>)"   # → E502
+  target_fill_ratio: { min: 0.85, ideal_max: 0.90, hard_max: 1.0 }   # for maxlength fields; never over maxlength

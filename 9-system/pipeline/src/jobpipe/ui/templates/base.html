@@ -1,0 +1,48 @@
+{% from "icons.html" import icon, logo %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.screen.title }} · Get Hired</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/htmx.min.js" defer></script>
+{% block head %}{% endblock %}
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="{{ page.href('/') }}">{{ logo(40) }}<span>Get Hired</span></a>
+  <nav class="nav">
+    {% for screen in page.screens %}
+    <a href="{{ page.href(screen.path) }}" class="{{ 'active' if screen.key == page.screen.key }}"{% if screen.key == page.screen.key %} aria-current="page"{% endif %}>{{ icon(screen.icon) }}<span>{{ screen.title }}</span></a>
+    {% endfor %}
+  </nav>
+  <div class="sidebar-foot">
+    {% include "sidebar_profiles.html" %}
+    <div class="foot-block">
+      <div class="foot-title">Sources</div>
+      {% for source in page.sources %}
+      <div class="foot-row {{ 'muted' if not source.enabled }}"><span class="dot {{ 'live' if source.enabled else 'off' }}"></span><span>{{ source.label }}{% if source.enabled %} (live){% endif %}</span></div>
+      {% endfor %}
+    </div>
+  </div>
+</aside>
+<div class="main">
+  <header class="header">
+    <h1>{% block title %}{{ page.screen.title }}{% endblock %}</h1>
+    <div class="header-side">
+      {% include "status_line.html" %}
+      {% include "profile_filter.html" %}
+    </div>
+  </header>
+  <div class="gradient-bar" role="presentation"></div>
+  {% for problem in page.status.problems %}
+  <div class="notice warn">{{ problem }}</div>
+  {% endfor %}
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% block scripts %}{% endblock %}
+</body>
+</html>

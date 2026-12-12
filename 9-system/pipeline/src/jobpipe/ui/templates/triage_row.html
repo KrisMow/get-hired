@@ -1,0 +1,40 @@
+{#- One row of the Triage table. Included by triage.html, and answered alone (with
+    the tiles out of band, `oob`) after a Label or Profile button. -#}
+{%- if item %}
+{%- set target = 'hx-target="closest tr" hx-swap="outerHTML"' %}
+<tr data-posting="{{ item.pid }}" class="{{ 'selected' if selected and selected.pid == item.pid }}"
+    hx-get="/triage/{{ item.pid }}/panel" hx-target="#triage-panel"
+    hx-trigger="click[!event.target.closest('button, select, a')]">
+  <td class="title"><a href="{{ page.href('/triage', row=item.pid) }}" hx-get="/triage/{{ item.pid }}/panel" hx-target="#triage-panel">{{ item.title }}</a></td>
+  <td>{{ item.company }}</td>
+  <td>{{ item.town }}</td>
+  <td><span class="badge {{ item.poster_colour }}">{{ item.poster_type }}</span></td>
+  <td><span class="badge {{ item.fit_colour }} fit">{{ '%.2f' % item.score if item.score is not none else '–' }}</span></td>
+  <td class="net">{{ item.net }}</td>
+  <td data-testid="why" class="why">{% for reason in item.why %}<div>{{ reason }}</div>{% endfor %}</td>
+  <td class="profile">
+    {% if item.choices %}
+    <select name="slug" aria-label="Profile of {{ item.title }}" hx-post="{{ page.href('/triage/' ~ item.pid ~ '/profile') }}" hx-trigger="change" {{ target | safe }}>
+      {% if not item.profile %}<option value="" selected disabled>choose</option>{% endif %}
+      {% for slug in item.choices %}<option value="{{ slug }}"{% if slug == item.profile %} selected{% endif %}>{{ slug }}</option>{% endfor %}
+    </select>
+    {% endif %}
+    {% if item.others %}
+    <div class="others" data-testid="other-scores">{% for slug, score in item.others %}<span class="chip">{{ slug }} {{ '%.2f' % score if score is not none else '–' }}</span>{% endfor %}</div>
+    {% endif %}
+  </td>
+  <td class="labels">
+    <div class="label-buttons">
+      {% for value, title, colour in (("apply", "Apply", ""), ("maybe", "Maybe", "amber"), ("no", "No", "secondary")) %}
+      <button type="button" class="button small {{ colour }}{% if item.label == value %} chosen{% elif item.label %} faded{% endif %}" name="value" value="{{ value }}"
+              hx-post="{{ page.href('/triage/' ~ item.pid ~ '/label') }}" {{ target | safe }}{% if item.label == value %} aria-pressed="true"{% endif %}>{{ title }}</button>
+      {% endfor %}
+    </div>
+    {% if item.label %}<button type="button" class="link-button" name="value" value="clear" hx-post="{{ page.href('/triage/' ~ item.pid ~ '/label') }}" {{ target | safe }}>Clear the Label</button>{% endif %}
+    {% if item.error %}<div class="row-error" role="alert" title="{{ item.error_detail or '' }}">{{ item.error }}</div>{% endif %}
+  </td>
+</tr>
+{%- else %}
+<tr data-posting="{{ pid }}"><td colspan="9"><div class="row-error" role="alert" title="{{ error_detail or '' }}">{{ error or "This Posting is no longer in the vault." }}</div></td></tr>
+{%- endif %}
+{%- if oob %}{% include "triage_tiles.html" %}{% endif %}

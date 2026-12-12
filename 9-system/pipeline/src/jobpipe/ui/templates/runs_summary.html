@@ -1,0 +1,32 @@
+{# One run's summary, under the run history (/runs/summary?run=<run id>). #}
+<div class="run-summary">
+  {% if run %}
+  <h3>Run of {{ run.ended | local_time }}</h3>
+  <p>
+    {% if run.ok %}<b class="ok">OK</b>{% elif run.stopped %}<b class="failed">stopped</b>{% else %}<b class="failed">failed {{ run.code or "" }}</b>{% endif %}
+    {% if run.dry_run %} · dry run{% elif run.dry_run is false %} · live{% endif %}
+    {% if run.seconds is not none %} · {{ run.seconds | runs_duration }}{% endif %}
+    {% set cost = (run.summary or {}).get("cost_eur") %}
+    {% if cost is number %} · €{{ '%.2f' % cost }}{% endif %}
+  </p>
+  {% set counts = (run.summary or {}).get("counts") or {} %}
+  {% if counts %}
+  <table class="data counts">
+    <thead><tr><th>Stage</th><th>Count</th></tr></thead>
+    <tbody>{% for stage, count in counts.items() %}<tr><td>{{ stage }}</td><td>{{ count }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% endif %}
+  {% set escalations = (run.summary or {}).get("escalations") or [] %}
+  {% if escalations %}
+  <h4>Escalations</h4>
+  <ul class="escalations">
+    {% for item in escalations %}<li><span class="badge amber">{{ item.code }}</span> {{ item.posting_id or "" }} {{ item.detail or "" }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if (run.summary or {}).get("notes") %}<p class="muted">{{ run.summary.notes }}</p>{% endif %}
+  {% if not run.summary %}<p class="muted">No summary was saved for this run.</p>{% endif %}
+  <p class="muted small">{{ run.run_id }}</p>
+  {% else %}
+  <p class="muted">That run is not in the history any more.</p>
+  {% endif %}
+</div>

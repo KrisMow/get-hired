@@ -1,0 +1,25 @@
+{# The Applications screen's tiles and table row; both are swapped in again after a step. #}
+{% macro tiles(t, oob=false) -%}
+<div class="tiles" id="tiles"{% if oob %} hx-swap-oob="true"{% endif %}>
+  <section class="card tile"><h2>Sent</h2><div class="big-number" data-testid="tile-sent">{{ t.sent }}</div></section>
+  <section class="card tile"><h2>Awaiting reply</h2><div class="big-number plain" data-testid="tile-awaiting">{{ t.awaiting }}</div></section>
+  <section class="card tile"><h2>Follow-ups due</h2><div class="big-number plain" data-testid="tile-follow-ups">{{ t.follow_ups }}</div></section>
+  <section class="card tile"><h2>Closed</h2><div class="big-number plain" data-testid="tile-closed">{{ t.closed }}</div></section>
+</div>
+{%- endmacro %}
+
+{% macro row(r, page, selected=false, oob=false) -%}
+{% set badge = r.badge %}
+<tr id="row-{{ r.pid }}" class="app-row{% if selected %} selected{% endif %}"{% if oob %} hx-swap-oob="true"{% endif %}
+    hx-get="{{ page.href('/applications/' ~ r.pid ~ '/panel') }}" hx-target="#app-panel" hx-swap="outerHTML"
+    hx-push-url="{{ page.href('/applications', row=r.pid) }}">
+  <td><a href="{{ page.href('/applications', row=r.pid) }}">{{ r.job }}</a></td>
+  <td>{{ r.company or "-" }}</td>
+  <td class="slug">{{ r.profile or "-" }}</td>
+  <td><span class="badge {{ badge[1] }}">{{ badge[0] }}</span></td>
+  <td class="cv">{{ r.cv_version or "-" }}</td>
+  <td>{% if r.days_since_sent is not none %}{{ r.days_since_sent }} {{ "day" if r.days_since_sent == 1 else "days" }}{% else %}-{% endif %}</td>
+  <td>{% if r.follow_up %}<span class="{{ 'due' if r.follow_up_due }}">{{ r.follow_up }}</span>{% else %}-{% endif %}</td>
+  <td>{% if r.outcome %}<span class="badge {{ r.outcome_badge }}">{{ r.outcome | replace("_", " ") }}</span>{% else %}-{% endif %}</td>
+</tr>
+{%- endmacro %}

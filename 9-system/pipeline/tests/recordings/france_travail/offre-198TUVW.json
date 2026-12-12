@@ -1,0 +1,75 @@
+{
+  "status": 200,
+  "body": {
+    "numeroOffre": "Offre n° 198TUVW",
+    "intituleOffre": "Intégrateur API en alternance (H/F)",
+    "codeRome": "M1805",
+    "appellationRome": "Développeur / Développeuse informatique",
+    "descriptif": "Entreprise confidentielle. Contrat d'apprentissage de 24 mois en intégration API.",
+    "lieuTravail": {
+      "libelleLieuTravail": "Toulouse",
+      "libelleCommuneLieuTravail": "Toulouse",
+      "codePostalLieuTravail": "31000",
+      "codeDepartementLieuTravail": "31",
+      "syntheseLieuTravail": "31 - Toulouse"
+    },
+    "libelleCodeLieuTravail": "Toulouse (31)",
+    "deplacement": null,
+    "syntheseContrat": "Contrat apprentissage - 24 Mois",
+    "syntheseHoraire": null,
+    "salaire": null,
+    "listeAvantages": [],
+    "qualification": "Technicien",
+    "publicCible": null,
+    "descriptionEntreprise": null,
+    "syntheseSecteurActivite": "Programmation informatique",
+    "experienceProfil": {
+      "experience": "Débutant accepté",
+      "estUneExperienceIndispensable": false
+    },
+    "experience": {
+      "syntheseExperience": null,
+      "codeExperiencePro": "S"
+    },
+    "flagManqueDeCandidats": false,
+    "listeFormation": [],
+    "listeCompetence": [
+      {
+        "libelleCompetence": "Intégrer des API",
+        "estUneCompetenceIndispensable": false
+      }
+    ],
+    "listeSavoirEtre": [
+      "Faire preuve d'autonomie"
+    ],
+    "listeLangue": [],
+    "listePermis": [],
+    "conditionTravailPoste": {
+      "libelleConditionTravail": null,
+      "commentaireConditionTravail": null,
+      "listeLibelleTypeHoraire": [
+        "35H/semaine",
+        "Travail en journée"
+      ],
+      "listeLibelleConditionExerciceHoraire": null,
+      "flagAccesTravailleursHandicapes": false
+    },
+    "etablissement": {
+      "adresseNonDisponible": true,
+      "libelleEnseigne": null,
+      "descriptionEtablissement": "",
+      "syntheseSecteurActivite": "",
+      "effectif": null,
+      "urlEntreprise": null,
+      "flagUrlEntrepriseInvalide": false,
+      "flagEntrepriseAdaptee": false
+    },
+    "codeTypeAffichageCoordonneesRecruteur": "N",
+    "listeOperationNationale": [],
+    "logo": null,
+    "flagOffrePartenaireAOM": false,
+    "dateDerniereModification": "28 novembre 2026",
+    "flagHandiEngage": false,
+    "flagTransitionEcologique": false
+  }
+}

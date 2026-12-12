@@ -1,0 +1,82 @@
+# Written by jobpipe/harness/gemini.py: what the drafts agent may do in a run
+# (passed with --policy). Highest priority wins; headless, a call no rule allows
+# is refused.
+
+[[rule]]
+toolName = ["read_file", "read_many_files", "list_directory", "glob", "grep_search", "write_file", "replace"]
+argsPattern = '(?i)[/\\"]\.env"'
+decision = "deny"
+priority = 999
+denyMessage = "Private to the Candidate: never read or write it."
+
+[[rule]]
+toolName = ["read_file", "read_many_files", "list_directory", "glob", "grep_search", "write_file", "replace"]
+argsPattern = '(?i)[/\\"]2\-profile[/\\]+identity\.md"'
+decision = "deny"
+priority = 999
+denyMessage = "Private to the Candidate: never read or write it."
+
+[[rule]]
+toolName = ["read_file", "read_many_files", "list_directory", "glob", "grep_search", "write_file", "replace"]
+argsPattern = '(?i)[/\\"]2\-profiles[/\\]+identity\.md"'
+decision = "deny"
+priority = 999
+denyMessage = "Private to the Candidate: never read or write it."
+
+[[rule]]
+toolName = ["read_file", "read_many_files", "list_directory", "glob", "grep_search", "write_file", "replace"]
+argsPattern = '(?i)[/\\"]2\-profiles[/\\]+[^"/\\]*[/\\]+cv[/\\]+source[/\\"]'
+decision = "deny"
+priority = 999
+denyMessage = "Private to the Candidate: never read or write it."
+
+[[rule]]
+toolName = ["read_file", "read_many_files", "list_directory", "glob", "grep_search", "write_file", "replace"]
+argsPattern = '(?i)[/\\"]2\-profiles[/\\]+[^"/\\]*[/\\]+cv[/\\]+[^"/\\]*\.pdf"'
+decision = "deny"
+priority = 999
+denyMessage = "Private to the Candidate: never read or write it."
+
+[[rule]]
+toolName = ["read_file", "read_many_files", "list_directory", "glob", "grep_search", "write_file", "replace"]
+argsPattern = '(?i)[/\\"]4\-outbox[/\\"]'
+decision = "deny"
+priority = 999
+denyMessage = "Private to the Candidate: never read or write it."
+
+[[rule]]
+toolName = ["read_file", "read_many_files", "list_directory", "glob", "grep_search", "write_file", "replace"]
+argsPattern = '(?i)[/\\"]2\-profiles[/\\]+\.uploads[/\\"]'
+decision = "deny"
+priority = 999
+denyMessage = "Private to the Candidate: never read or write it."
+
+[[rule]]
+toolName = ["read_file", "read_many_files", "list_directory", "glob", "grep_search", "write_file", "replace"]
+argsPattern = '(?:[/\\"]\.\.|[/\\]\.)[/\\"]'
+decision = "deny"
+priority = 999
+denyMessage = "Give the path without . or .. in it."
+
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = ["jobpipe-draft-brief", "jobpipe-write-draft"]
+decision = "allow"
+priority = 900
+
+[[rule]]
+toolName = "write_file"
+argsPattern = '\x00"file_path":(?:"|"[^"]*[/\\])9\-system[/\\]+data[/\\]+agent[/\\]+[^"/\\]+"'
+decision = "allow"
+priority = 900
+
+[[rule]]
+toolName = ["read_file", "list_directory", "glob"]
+decision = "allow"
+priority = 900
+
+[[rule]]
+toolName = "*"
+decision = "deny"
+priority = 800
+denyMessage = "Not for this agent: run jobpipe-draft-brief, jobpipe-write-draft and write to 9-system/data/agent/."

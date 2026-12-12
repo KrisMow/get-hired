@@ -1,0 +1,8 @@
+{
+  "showRibbon": true,
+  "cssTheme": "Quadband",
+  "theme": "obsidian",
+  "enabledCssSnippets": [
+    "hide-system-folders"
+  ]
+}

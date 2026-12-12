@@ -1,0 +1,44 @@
+{
+ "attempts": [
+  {
+   "steps": [
+    {
+     "tool": "Bash",
+     "input": {
+      "command": "jobpipe-fetch-france-travail"
+     },
+     "result": {
+      "type": "https://jobpipe.local/errors/E101",
+      "code": "E101",
+      "next_step": "wait",
+      "attempt": 1,
+      "max_attempts": 4,
+      "retry_after": 30
+     }
+    }
+   ],
+   "summary": {
+    "escalations": []
+   },
+   "cost_usd": 0.01
+  },
+  {
+   "steps": [
+    {
+     "tool": "Bash",
+     "input": {
+      "command": "jobpipe-score-postings"
+     },
+     "result": {
+      "ok": true,
+      "data": {}
+     }
+    }
+   ],
+   "summary": {
+    "escalations": []
+   },
+   "cost_usd": 0.01
+  }
+ ]
+}

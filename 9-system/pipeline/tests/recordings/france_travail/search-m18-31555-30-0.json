@@ -1,0 +1,48 @@
+{
+  "status": 200,
+  "body": {
+    "count": 5,
+    "cards": [
+      {
+        "id": "198KXQW",
+        "title": "Intégrateur no-code / automatisation (H/F)",
+        "employer": "GARONNE LOGISTIQUE",
+        "town": "31 - Toulouse",
+        "contract": "CDI - Temps plein",
+        "snippet": "Résumé du poste"
+      },
+      {
+        "id": "198PQRS",
+        "title": "Développeur intégration API (H/F)",
+        "employer": "Aéro Connect",
+        "town": "31 - Blagnac",
+        "contract": "CDI - Temps plein",
+        "snippet": "Résumé du poste"
+      },
+      {
+        "id": "198TUVW",
+        "title": "Intégrateur API en alternance (H/F)",
+        "employer": "",
+        "town": "31 - Toulouse",
+        "contract": "CDI - Temps plein",
+        "snippet": "Résumé du poste"
+      },
+      {
+        "id": "9301234",
+        "title": "Technicien support applicatif H/F",
+        "employer": "Midi Santé Numérique",
+        "town": "31 - Toulouse",
+        "contract": "CDI - Temps plein",
+        "snippet": "Résumé du poste"
+      },
+      {
+        "id": "198GONE",
+        "title": "Chef de projet SI (H/F)",
+        "employer": "Ancienne Offre",
+        "town": "31 - Toulouse",
+        "contract": "CDI - Temps plein",
+        "snippet": "Résumé du poste"
+      }
+    ]
+  }
+}

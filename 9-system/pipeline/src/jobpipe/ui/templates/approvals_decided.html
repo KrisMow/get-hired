@@ -1,0 +1,5 @@
+{# The answer to a decision: the preview with its result, the list and tiles swapped in. #}
+{% from "approvals_parts.html" import tiles, draft_list %}
+{% include "approvals_preview.html" %}
+{{ draft_list(screen.items, page, preview.item.pid, oob=true) }}
+{{ tiles(screen.tiles, oob=true) }}

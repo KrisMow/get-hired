@@ -1,0 +1,75 @@
+{
+  "status": 200,
+  "body": {
+    "numeroOffre": "Offre n° 9301234",
+    "intituleOffre": "Technicien support applicatif H/F",
+    "codeRome": "M1805",
+    "appellationRome": "Développeur / Développeuse informatique",
+    "descriptif": "POSTE : Technicien support applicatif H/F\nDESCRIPTION : Midi Santé Numérique recrute un technicien support applicatif pour accompagner les utilisateurs de son logiciel de santé. CDI basé à Toulouse, télétravail hybride.",
+    "lieuTravail": {
+      "libelleLieuTravail": "Toulouse",
+      "libelleCommuneLieuTravail": "Toulouse",
+      "codePostalLieuTravail": "31000",
+      "codeDepartementLieuTravail": "31",
+      "syntheseLieuTravail": "31 - Toulouse"
+    },
+    "libelleCodeLieuTravail": "Toulouse (31)",
+    "deplacement": null,
+    "syntheseContrat": "CDI - Contrat travail",
+    "syntheseHoraire": null,
+    "salaire": null,
+    "listeAvantages": [],
+    "qualification": "Technicien",
+    "publicCible": null,
+    "descriptionEntreprise": null,
+    "syntheseSecteurActivite": "Programmation informatique",
+    "experienceProfil": {
+      "experience": "1 An(s)",
+      "estUneExperienceIndispensable": false
+    },
+    "experience": {
+      "syntheseExperience": null,
+      "codeExperiencePro": "S"
+    },
+    "flagManqueDeCandidats": false,
+    "listeFormation": [],
+    "listeCompetence": [
+      {
+        "libelleCompetence": "Intégrer des API",
+        "estUneCompetenceIndispensable": false
+      }
+    ],
+    "listeSavoirEtre": [
+      "Faire preuve d'autonomie"
+    ],
+    "listeLangue": [],
+    "listePermis": [],
+    "conditionTravailPoste": {
+      "libelleConditionTravail": null,
+      "commentaireConditionTravail": null,
+      "listeLibelleTypeHoraire": [
+        "35H/semaine",
+        "Travail en journée"
+      ],
+      "listeLibelleConditionExerciceHoraire": null,
+      "flagAccesTravailleursHandicapes": false
+    },
+    "etablissement": {
+      "adresseNonDisponible": false,
+      "libelleEnseigne": "Midi Santé Numérique",
+      "descriptionEtablissement": "",
+      "syntheseSecteurActivite": "",
+      "effectif": null,
+      "urlEntreprise": null,
+      "flagUrlEntrepriseInvalide": false,
+      "flagEntrepriseAdaptee": false
+    },
+    "codeTypeAffichageCoordonneesRecruteur": "V",
+    "listeOperationNationale": [],
+    "logo": null,
+    "flagOffrePartenaireAOM": true,
+    "dateDerniereModification": "28 novembre 2026",
+    "flagHandiEngage": false,
+    "flagTransitionEcologique": false
+  }
+}

@@ -1,0 +1,350 @@
+filters:
+  and:
+    - file.inFolder("5-job-postings")
+    - file.ext == "md"
+formulas:
+  summary: if(text, text.slice(0, 280), "")
+  posting: file.asLink(if(title, title, file.name))
+  fit: if(score, (score * 100).round() + "% fit", "")
+  seen: first_seen.relative()
+  where: if(location_raw, location_raw, "") + if(remote && remote != "unknown" && remote != "none", " · " + remote, "")
+properties:
+  formula.posting:
+    displayName: Posting
+  formula.fit:
+    displayName: Fit
+  formula.seen:
+    displayName: Seen
+  formula.where:
+    displayName: Where
+  contract:
+    displayName: Contract
+  remote:
+    displayName: Remote
+  title:
+    displayName: Title
+  company_raw:
+    displayName: Company
+  location_raw:
+    displayName: Location
+  label:
+    displayName: Label
+  profile:
+    displayName: Profile
+  other_profiles:
+    displayName: Other Profiles
+  flags:
+    displayName: Flags
+  label_profile:
+    displayName: Label Profile
+  salary:
+    displayName: Salary
+  salary_net_min:
+    displayName: Net/month min
+  formula.summary:
+    displayName: Summary
+  poster_type:
+    displayName: Poster type
+  gates:
+    displayName: Gates
+  score_answers:
+    displayName: Score answers
+  score:
+    displayName: Score
+  confidence:
+    displayName: Confidence
+  priority:
+    displayName: Priority
+  must_cov:
+    displayName: Must-haves met
+  hard_miss:
+    displayName: Must-haves missed
+  nice_cov:
+    displayName: Nice-to-haves met
+  archive_reason:
+    displayName: Reason
+  label_source:
+    displayName: Label source
+  first_seen:
+    displayName: First seen
+  url:
+    displayName: Link
+views:
+  - type: table
+    name: Triage
+    filters:
+      and:
+        - status == "to_triage"
+    order:
+      - formula.posting
+      - label
+      - profile
+      - formula.fit
+      - other_profiles
+      - flags
+      - company_raw
+      - formula.where
+      - contract
+      - salary
+      - poster_type
+      - formula.summary
+      - url
+      - must_cov
+      - hard_miss
+      - nice_cov
+      - gates
+      - score_answers
+      - score
+      - confidence
+      - priority
+      - formula.seen
+    sort:
+      - property: priority
+        direction: DESC
+      - property: first_seen
+        direction: DESC
+    columnSize:
+      formula.posting: 260
+      note.company_raw: 200
+      note.salary: 131
+      formula.summary: 360
+      note.gates: 196
+      note.score_answers: 207
+  - type: table
+    name: Profile triage
+    filters:
+      and:
+        - status == "to_triage"
+        - or:
+            - this.file.folder == "2-profiles/" + profile
+            - '!profile && found_by.contains(this.file.folder.replace("2-profiles/", ""))'
+    order:
+      - formula.posting
+      - label
+      - profile
+      - formula.fit
+      - other_profiles
+      - flags
+      - company_raw
+      - formula.where
+      - contract
+      - salary
+      - poster_type
+      - formula.summary
+      - url
+      - must_cov
+      - hard_miss
+      - nice_cov
+      - gates
+      - score_answers
+      - score
+      - confidence
+      - priority
+      - formula.seen
+    sort:
+      - property: priority
+        direction: DESC
+      - property: first_seen
+        direction: DESC
+    columnSize:
+      formula.posting: 260
+      note.company_raw: 200
+      formula.summary: 360
+  - type: cards
+    name: Triage cards
+    filters:
+      and:
+        - status == "to_triage"
+    order:
+      - formula.posting
+      - profile
+      - formula.fit
+      - other_profiles
+      - flags
+      - company_raw
+      - formula.where
+      - contract
+      - salary
+      - poster_type
+      - label
+      - formula.summary
+    sort:
+      - property: priority
+        direction: DESC
+    cardSize: 320
+  - type: kanban
+    name: Triage board
+    filters:
+      and:
+        - status == "to_triage"
+    groupBy:
+      property: label
+      direction: ASC
+    groupOrder:
+      - apply
+      - maybe
+      - no
+      - 
+    order:
+      - formula.posting
+      - formula.fit
+      - company_raw
+      - formula.where
+      - contract
+      - salary
+      - formula.seen
+    sort:
+      - property: priority
+        direction: DESC
+    columnWidth: 300
+  - type: cards
+    name: Shortlisted
+    filters:
+      and:
+        - status == "shortlisted"
+    order:
+      - formula.posting
+      - formula.fit
+      - company_raw
+      - formula.where
+      - contract
+      - salary
+      - poster_type
+      - label_source
+      - formula.summary
+    sort:
+      - property: priority
+        direction: DESC
+    cardSize: 320
+  - type: table
+    name: Archived
+    filters:
+      and:
+        - status == "archived"
+    groupBy:
+      property: archive_reason
+      direction: ASC
+    order:
+      - formula.posting
+      - company_raw
+      - archive_reason
+      - formula.fit
+      - must_cov
+      - hard_miss
+      - nice_cov
+      - label
+      - label_source
+      - label_profile
+      - profile
+      - formula.where
+      - contract
+      - salary
+      - first_seen
+    sort:
+      - property: score
+        direction: DESC
+  - type: kanban
+    name: Pipeline
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - to_triage
+      - shortlisted
+      - archived
+    order:
+      - formula.posting
+      - company_raw
+      - formula.where
+      - contract
+      - salary
+      - formula.fit
+      - formula.seen
+    sort:
+      - property: priority
+        direction: DESC
+    columnWidth: 300
+  - type: table
+    name: triage-grouped-by-board
+    filters:
+      and:
+        - status == "to_triage"
+    groupBy:
+      property: sources
+      direction: ASC
+    order:
+      - formula.posting
+      - label
+      - profile
+      - formula.fit
+      - other_profiles
+      - flags
+      - company_raw
+      - formula.where
+      - contract
+      - salary
+      - poster_type
+      - formula.summary
+      - url
+      - must_cov
+      - hard_miss
+      - nice_cov
+      - gates
+      - score_answers
+      - score
+      - confidence
+      - priority
+      - formula.seen
+    sort:
+      - property: priority
+        direction: DESC
+      - property: first_seen
+        direction: DESC
+    columnSize:
+      formula.posting: 260
+      note.company_raw: 200
+      note.salary: 256
+      formula.summary: 360
+      note.gates: 196
+      note.score_answers: 207
+  - type: table
+    name: Triage--profile-filter
+    filters:
+      and:
+        - status == "to_triage"
+        - profile == "automation"
+    order:
+      - formula.posting
+      - label
+      - profile
+      - formula.fit
+      - other_profiles
+      - flags
+      - company_raw
+      - formula.where
+      - contract
+      - salary
+      - poster_type
+      - formula.summary
+      - url
+      - must_cov
+      - hard_miss
+      - nice_cov
+      - gates
+      - score_answers
+      - score
+      - confidence
+      - priority
+      - formula.seen
+    sort:
+      - property: priority
+        direction: DESC
+      - property: first_seen
+        direction: DESC
+    columnSize:
+      formula.posting: 260
+      note.company_raw: 200
+      note.salary: 131
+      formula.summary: 360
+      note.gates: 196
+      note.score_answers: 207

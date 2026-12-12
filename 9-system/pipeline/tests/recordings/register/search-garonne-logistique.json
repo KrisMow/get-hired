@@ -1,0 +1,53 @@
+{
+  "status": 200,
+  "body": {
+    "results": [
+      {
+        "siren": "812345678",
+        "nom_complet": "GARONNE LOGISTIQUE",
+        "nom_raison_sociale": "GARONNE LOGISTIQUE",
+        "sigle": null,
+        "activite_principale": "52.29A",
+        "section_activite_principale": "H",
+        "categorie_entreprise": "PME",
+        "tranche_effectif_salarie": "12",
+        "annee_tranche_effectif_salarie": "2023",
+        "etat_administratif": "A",
+        "nature_juridique": "5710",
+        "siege": {
+          "siret": "81234567800021",
+          "activite_principale": "52.29A",
+          "code_postal": "31200",
+          "libelle_commune": "TOULOUSE",
+          "tranche_effectif_salarie": "12"
+        },
+        "matching_etablissements": []
+      },
+      {
+        "siren": "903456789",
+        "nom_complet": "GARONNE LOGISTIQUE FROID (GLF)",
+        "nom_raison_sociale": "GARONNE LOGISTIQUE FROID",
+        "sigle": "GLF",
+        "activite_principale": "49.41A",
+        "section_activite_principale": "H",
+        "categorie_entreprise": "PME",
+        "tranche_effectif_salarie": "03",
+        "annee_tranche_effectif_salarie": "2023",
+        "etat_administratif": "A",
+        "nature_juridique": "5499",
+        "siege": {
+          "siret": "90345678900014",
+          "activite_principale": "49.41A",
+          "code_postal": "33000",
+          "libelle_commune": "BORDEAUX",
+          "tranche_effectif_salarie": "03"
+        },
+        "matching_etablissements": []
+      }
+    ],
+    "total_results": 2,
+    "page": 1,
+    "per_page": 10,
+    "total_pages": 1
+  }
+}

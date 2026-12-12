@@ -1,0 +1,29 @@
+{
+ "attempts": [
+  {
+   "steps": [
+    {
+     "tool": "Bash",
+     "input": {
+      "command": "python -m jobpipe.tools.triage_sweep --try {n}"
+     },
+     "tokens": 22000,
+     "result": {
+      "ok": true,
+      "data": {},
+      "checks": [
+       "x"
+      ],
+      "cost_eur": 0
+     },
+     "repeat": 3
+    }
+   ],
+   "summary": {
+    "escalations": [],
+    "notes": "Five Profiles."
+   },
+   "cost_usd": 0.05
+  }
+ ]
+}

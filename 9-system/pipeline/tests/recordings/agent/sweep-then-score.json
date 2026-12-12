@@ -1,0 +1,40 @@
+{
+ "attempts": [
+  {
+   "steps": [
+    {
+     "tool": "Bash",
+     "input": {
+      "command": "jobpipe-triage-sweep"
+     },
+     "result": {
+      "ok": true,
+      "data": {}
+     }
+    }
+   ],
+   "summary": {
+    "escalations": []
+   },
+   "cost_usd": 0.01
+  },
+  {
+   "steps": [
+    {
+     "tool": "Bash",
+     "input": {
+      "command": "jobpipe-score-postings"
+     },
+     "result": {
+      "ok": true,
+      "data": {}
+     }
+    }
+   ],
+   "summary": {
+    "escalations": []
+   },
+   "cost_usd": 0.01
+  }
+ ]
+}

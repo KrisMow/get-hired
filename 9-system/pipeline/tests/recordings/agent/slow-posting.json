@@ -1,0 +1,40 @@
+{
+ "attempts": [
+  {
+   "steps": [
+    {
+     "tool": "Bash",
+     "input": {
+      "command": "python -m jobpipe.tools.fetch_alerts"
+     },
+     "result": {
+      "ok": true,
+      "data": {},
+      "checks": [
+       "x"
+      ],
+      "cost_eur": 0
+     }
+    },
+    {
+     "tool": "Bash",
+     "input": {
+      "command": "python -m jobpipe.tools.fetch_full_text --posting-id p-3"
+     },
+     "result": {
+      "ok": true,
+      "data": {},
+      "checks": [
+       "x"
+      ],
+      "cost_eur": 0
+     },
+     "sleep": 20
+    }
+   ],
+   "summary": {
+    "escalations": []
+   }
+  }
+ ]
+}

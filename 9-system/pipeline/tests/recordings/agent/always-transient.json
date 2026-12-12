@@ -1,0 +1,26 @@
+{
+ "attempts": [
+  {
+   "steps": [
+    {
+     "tool": "Bash",
+     "input": {
+      "command": "python -m jobpipe.tools.fetch_alerts"
+     },
+     "result": {
+      "type": "https://jobpipe.local/errors/E101",
+      "code": "E101",
+      "next_step": "wait",
+      "attempt": 1,
+      "max_attempts": 4,
+      "retry_after": 30
+     }
+    }
+   ],
+   "summary": {
+    "escalations": []
+   },
+   "cost_usd": 0.01
+  }
+ ]
+}

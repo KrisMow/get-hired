@@ -1,0 +1,15 @@
+# Written from jobpipe.layout.PRIVATE by jobpipe/harness/codex.py: Codex
+# sessions in this vault may not read or write these paths.
+default_permissions = "vault"
+
+[permissions.vault]
+extends = ":workspace"
+
+[permissions.vault.filesystem.":workspace_roots"]
+"**/.env" = "deny"
+"**/2-profile/identity.md" = "deny"
+"**/2-profiles/identity.md" = "deny"
+"**/2-profiles/*/cv/source/**" = "deny"
+"**/2-profiles/*/cv/*.pdf" = "deny"
+"**/4-outbox/**" = "deny"
+"**/2-profiles/.uploads/**" = "deny"

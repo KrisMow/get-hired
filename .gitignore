@@ -1,0 +1,50 @@
+# ---------- Secrets (D32: agents never read these) ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Personal + runtime data (05 §2, D27, D31; layout: ADR 0003) ----------
+# Profiles (ADR 0004): everything under 2-profiles/ is the user's own (identity,
+# CVs, searches, scoring, triage, Jev questions, research) and is never
+# committed. 9-system/profile-template/ is committed instead.
+/2-profiles/
+# Not yet migrated (scripts/migrate_profiles.py moves it to 2-profiles/).
+/2-profile/
+# Send packs hold the Candidate's real details.
+/4-outbox/
+# Runtime state, raw inputs, digests and trace logs
+/9-system/data/
+/9-system/logs/
+/9-system/digests/
+# Real Postings and Applications contain recruiter names/emails (GDPR: purged when
+# closed, so they must not live in git history). Folder placeholders only.
+/5-job-postings/*
+!/5-job-postings/.gitkeep
+/6-job-applications/*
+!/6-job-applications/.gitkeep
+
+# ---------- Python (one .venv per OS, never shared or synced) ----------
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# ---------- Obsidian per-device state ----------
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian-*/workspace.json
+.trash/
+
+# ---------- OS / sync tools ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.stversions/
+.stfolder
+*.sync-conflict-*
+.unison.*

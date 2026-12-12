@@ -1,0 +1,10 @@
+{
+ "agents": {
+  "alerts": {"attempts": [{
+   "steps": [{"tool": "Bash",
+              "input": {"command": "jobpipe-add-sightings --input 9-system/data/agent/sightings-1-1.json"},
+              "result": {"ok": true, "data": {"postings": {"created": ["p-9"]}}}}],
+   "summary": {"escalations": []}, "cost_usd": 0.01}]},
+  "drafts": {"attempts": [{"steps": [], "summary": {"escalations": []}, "cost_usd": 0.01}]}
+ }
+}

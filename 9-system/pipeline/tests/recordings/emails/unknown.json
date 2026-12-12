@@ -1,0 +1,7 @@
+{
+  "id": "<news-1@example-newsletter.fr>",
+  "from": "Jobboard Hebdo <hello@jobboard-hebdo.example>",
+  "to": "Camille Durand <camille.durand+jobs@example.org>",
+  "subject": "Les jobs tech de la semaine à Toulouse",
+  "date": "2026-11-28T11:00:00Z"
+}

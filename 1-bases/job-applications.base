@@ -1,0 +1,273 @@
+filters:
+  and:
+    - file.inFolder("6-job-applications")
+    - file.ext == "md"
+formulas:
+  job: if(posting, posting.asFile().properties.title, file.name)
+  application: file.asLink(formula.job)
+  company: if(posting, posting.asFile().properties.company_raw, "")
+  location: if(posting, posting.asFile().properties.location_raw, "")
+  salary: if(posting, posting.asFile().properties.salary, "")
+  poster_type: if(posting, posting.asFile().properties.poster_type, "")
+  fit: if(posting && posting.asFile().properties.score, (posting.asFile().properties.score * 100).round() + "% fit", "")
+  updated: file.mtime.relative()
+  job_ad: if(posting && posting.asFile().properties.url, link(posting.asFile().properties.url, "Open the ad"), "")
+  qa_flag: if(drafts && drafts.filter(value.kind == current_draft && value.qa_flagged == true).length > 0, "⚠ QA flagged", "")
+  sent_at: if(drafts, drafts.reduce(if(value.sent_at, value.sent_at, acc), ""), "")
+  sent_on: if(formula.sent_at, date(formula.sent_at.slice(0, 10)), "")
+  days_since_sent: if(formula.sent_at, (today() - date(formula.sent_at.slice(0, 10))).days, "")
+  message: if(send_pack, link(send_pack + "/message.md", "Open message"), "")
+  cv: if(cv_file, link(cv_file, cv_file.split("/").reverse().slice(0, 1).join("")), "")
+properties:
+  posting:
+    displayName: Posting
+  profile:
+    displayName: Profile
+  status:
+    displayName: Status
+  channel:
+    displayName: Channel
+  current_draft:
+    displayName: Current Draft
+  outcome:
+    displayName: Outcome
+  send_pack:
+    displayName: Send pack
+  cv_file:
+    displayName: CV file
+  formula.message:
+    displayName: Message to send
+  formula.cv:
+    displayName: CV to attach
+  formula.job:
+    displayName: Job
+  formula.application:
+    displayName: Application
+  formula.company:
+    displayName: Company
+  formula.location:
+    displayName: Location
+  formula.salary:
+    displayName: Salary
+  formula.poster_type:
+    displayName: Poster type
+  formula.fit:
+    displayName: Fit
+  formula.updated:
+    displayName: Updated
+  formula.job_ad:
+    displayName: Job ad
+  formula.qa_flag:
+    displayName: QA
+  formula.sent_on:
+    displayName: Sent on
+  formula.days_since_sent:
+    displayName: Days since sent
+  warning:
+    displayName: Warning
+  cv_fallback:
+    displayName: CV fallback
+  rejection_reason:
+    displayName: Rejection reason
+views:
+  - type: kanban
+    name: Board
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - drafting
+      - to_approve
+      - approved
+      - sent
+      - followed_up
+      - replied
+      - in_discussion
+      - closed
+    order:
+      - formula.application
+      - profile
+      - formula.company
+      - formula.location
+      - formula.salary
+      - formula.fit
+      - formula.qa_flag
+      - warning
+      - channel
+      - current_draft
+      - formula.updated
+    sort:
+      - property: file.mtime
+        direction: DESC
+    columnWidth: 280
+  - type: table
+    name: Posting
+    filters:
+      and:
+        - file.hasLink(this.file)
+    order:
+      - formula.application
+      - profile
+      - status
+      - channel
+      - current_draft
+      - formula.qa_flag
+      - formula.sent_on
+  - type: cards
+    name: To approve cards
+    filters:
+      and:
+        - status == "to_approve"
+    order:
+      - formula.application
+      - profile
+      - formula.fit
+      - formula.company
+      - formula.location
+      - formula.salary
+      - formula.poster_type
+      - current_draft
+      - formula.qa_flag
+      - warning
+      - cv_fallback
+      - formula.job_ad
+    sort:
+      - property: file.mtime
+        direction: ASC
+    cardSize: 300
+  - type: table
+    name: To approve
+    filters:
+      and:
+        - status == "to_approve"
+    order:
+      - formula.application
+      - profile
+      - status
+      - rejection_reason
+      - formula.qa_flag
+      - warning
+      - cv_fallback
+      - formula.fit
+      - formula.company
+      - formula.location
+      - formula.salary
+      - formula.poster_type
+      - formula.job_ad
+      - channel
+      - current_draft
+      - posting
+    sort:
+      - property: file.mtime
+        direction: ASC
+  - type: table
+    name: Approved
+    filters:
+      and:
+        - status == "approved"
+    order:
+      - formula.application
+      - profile
+      - status
+      - formula.message
+      - formula.cv
+      - cv_fallback
+      - formula.job_ad
+      - formula.company
+      - channel
+      - current_draft
+      - warning
+      - rejection_reason
+      - send_pack
+      - posting
+  - type: table
+    name: Sent
+    filters:
+      and:
+        - status == "sent"
+    order:
+      - formula.application
+      - profile
+      - status
+      - formula.company
+      - formula.sent_on
+      - formula.days_since_sent
+      - channel
+      - current_draft
+      - send_pack
+      - posting
+    sort:
+      - property: formula.days_since_sent
+        direction: DESC
+  - type: table
+    name: Followed up
+    filters:
+      and:
+        - status == "followed_up"
+    order:
+      - formula.application
+      - profile
+      - status
+      - formula.company
+      - formula.sent_on
+      - formula.days_since_sent
+      - channel
+      - send_pack
+      - posting
+    sort:
+      - property: formula.days_since_sent
+        direction: DESC
+  - type: table
+    name: Replied
+    filters:
+      and:
+        - status == "replied"
+    order:
+      - formula.application
+      - profile
+      - status
+      - formula.company
+      - formula.location
+      - formula.sent_on
+      - channel
+      - current_draft
+      - posting
+  - type: cards
+    name: In discussion
+    filters:
+      and:
+        - status == "in_discussion"
+    order:
+      - formula.application
+      - profile
+      - status
+      - formula.company
+      - formula.location
+      - formula.salary
+      - formula.fit
+      - formula.sent_on
+      - formula.updated
+    sort:
+      - property: file.mtime
+        direction: DESC
+    cardSize: 300
+  - type: table
+    name: Closed
+    filters:
+      and:
+        - status == "closed"
+    groupBy:
+      property: outcome
+      direction: ASC
+    order:
+      - formula.application
+      - profile
+      - outcome
+      - formula.company
+      - formula.fit
+      - formula.sent_on
+      - channel
+      - posting
+    sort:
+      - property: file.mtime
+        direction: DESC

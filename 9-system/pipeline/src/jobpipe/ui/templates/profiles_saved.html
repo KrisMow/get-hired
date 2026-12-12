@@ -1,0 +1,4 @@
+{# The answer to a toggle: the card drawn again from the vault, the notice and the
+   header's status line (out of band). #}
+{% if card %}{% include "profiles_card.html" %}{% endif %}
+{% with oob = True %}{% include "profiles_notice.html" %}{% include "status_line.html" %}{% include "sidebar_profiles.html" %}{% include "profile_filter.html" %}{% endwith %}

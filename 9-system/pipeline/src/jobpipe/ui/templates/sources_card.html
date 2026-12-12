@@ -1,0 +1,36 @@
+{# One Source's card (screens/sources.py SourceCard as `card`). #}
+{% from "switch.html" import switch %}
+<article class="source-card card{{ ' live' if card.enabled else '' }}" data-source="{{ card.name }}" aria-labelledby="source-{{ card.name }}">
+  <header class="source-head">
+    <div class="source-name">
+      <h2 id="source-{{ card.name }}">{{ card.label }}</h2>
+      <span class="source-kind">{{ card.kind }}</span>
+    </div>
+    <div class="source-state">
+      <span class="source-onoff{{ ' on' if card.enabled else '' }}">{% if card.enabled %}<span class="dot live"></span> Live{% else %}Off{% endif %}</span>
+      {{ switch(card.enabled, "sources." ~ card.name ~ ".enabled", "/sources/toggle", {"source": card.name},
+                "#sources-notice", card.label ~ " on", swap="outerHTML") }}
+    </div>
+  </header>
+  {% if card.badge %}{% set colour, words, meaning = card.badge %}
+  <p class="fetch-problem"><span class="badge {{ colour }} fetch-badge">{{ words }} · {{ card.code or "?" }}</span> <span class="muted">{{ meaning }}</span></p>
+  {% endif %}
+  <div class="source-last">
+    {% if card.fetched %}
+    <span class="source-new">{{ card.new }}</span>
+    <span class="source-new-words"><b>{{ card.new }} new</b> {{ "Posting" if card.new == 1 else "Postings" }}<br><span class="muted">last fetch {{ card.fetched | local_time }}</span></span>
+    {% else %}
+    <span class="muted">Not fetched yet</span>
+    {% endif %}
+  </div>
+  {% if card.total %}
+  <div class="source-chart-title">Postings per day <span class="muted">· {{ card.total }} in 30 days</span></div>
+  <div class="source-chart" id="per-day-{{ card.name }}" data-source="{{ card.name }}" role="img"
+       aria-label="{{ card.total }} new Postings from {{ card.label }} in the last 30 days"></div>
+  {% else %}
+  <p class="source-chart-empty muted">No new Postings in the last 30 days.</p>
+  {% endif %}
+  {% if card.limits %}
+  <ul class="source-limits">{% for limit in card.limits %}<li>{{ limit }}</li>{% endfor %}</ul>
+  {% endif %}
+</article>

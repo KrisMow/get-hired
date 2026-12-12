@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% from "applications_parts.html" import tiles, row %}
+{% block head %}<link rel="stylesheet" href="/static/applications.css">{% endblock %}
+{% block title %}Applications (tracking){% endblock %}
+{% block content %}
+{{ tiles(screen.tiles) }}
+<div class="apps-grid">
+  <section class="card apps-table" aria-labelledby="apps-title">
+    <h2 id="apps-title" class="accent">{{ icon("case", 24) }} Applications</h2>
+    {% if screen.rows %}
+    <table class="data">
+      <thead><tr>
+        <th>Job</th><th>Company</th><th>Profile</th><th>Status</th><th>CV version</th>
+        <th>Days since sent</th><th>Follow-up</th><th>Outcome</th>
+      </tr></thead>
+      <tbody>
+        {% for r in screen.rows %}{{ row(r, page, panel is not none and panel.row.pid == r.pid) }}{% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted">No Application yet{% if page.profile %} under {{ page.profile }}{% endif %}. One appears here when a Posting is shortlisted.</p>
+    {% endif %}
+  </section>
+  {% include "applications_panel.html" %}
+</div>
+<section class="card strip apps-footnote">
+  <span class="info-dot">i</span><span>Recruiter data is wiped on close (GDPR).</span>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener("htmx:beforeRequest", function (event) {
+  var row = event.target.closest && event.target.closest("tr.app-row");
+  if (!row) return;
+  document.querySelectorAll("tr.app-row.selected").forEach(function (r) { r.classList.remove("selected"); });
+  row.classList.add("selected");
+});
+</script>
+{% endblock %}

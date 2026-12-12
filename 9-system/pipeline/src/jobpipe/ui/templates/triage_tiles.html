@@ -1,0 +1,14 @@
+<div class="tiles triage-tiles" id="triage-tiles"{% if oob %} hx-swap-oob="true"{% endif %}>
+  <section class="card tile">
+    <h2>To label</h2>
+    <div class="big-number" data-testid="to-label">{{ tiles.to_label }}</div>
+  </section>
+  <section class="card tile">
+    <h2>Maybe expiring in 2 days</h2>
+    <div class="big-number" data-testid="maybe-expiring">{{ tiles.maybe_expiring }}</div>
+  </section>
+  <section class="card tile">
+    <h2>Labelled this week</h2>
+    <div class="big-number" data-testid="labelled-week">{{ tiles.labelled_week }}</div>
+  </section>
+</div>

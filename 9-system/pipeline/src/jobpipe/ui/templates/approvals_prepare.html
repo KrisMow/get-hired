@@ -1,0 +1,41 @@
+{# Prepare Send packs now: the runner's `approvals` job and the result of its last pass. #}
+{% from "icons.html" import icon %}
+{% macro names(found) -%}{% for n in found %}{{ n.job }}{{ ", " if not loop.last }}{% endfor %}{%- endmacro %}
+<section class="card prepare" id="prepare" data-state="{{ job.state }}" aria-labelledby="prepare-title"
+         {% if poll %}hx-get="{{ page.href('/approvals/prepare', was='running') }}" hx-trigger="{{ poll }}" hx-swap="outerHTML"{% endif %}>
+  <div class="prepare-head">
+    <h2 id="prepare-title">Send packs</h2>
+    <button class="button amber" hx-post="{{ page.href('/approvals/prepare') }}" hx-target="#prepare" hx-swap="outerHTML"
+            {% if job.running %}disabled{% endif %}>{{ icon("play", 16) }}<span>Prepare Send packs now</span></button>
+  </div>
+  {% if notice %}<div class="notice error">{{ notice }}{% if hint %} {{ hint }}{% endif %}</div>{% endif %}
+  {% if job.running %}
+  <p class="prepare-state"><span class="dot live"></span> Running for {{ job.seconds | runs_duration }}{% if job.outside %} (started outside the UI){% endif %}: the approved Drafts become Send packs.</p>
+  {% elif outcome %}
+  <p class="prepare-state muted">Last pass{% if job.ended %}, {{ job.ended | local_time }}{% endif %}{% if outcome.dry_run %} (dry run){% endif %}:</p>
+  {% if not outcome.ok %}
+  <div class="notice error">{% if outcome.code %}<b>{{ outcome.code }}</b> {% endif %}{{ outcome.detail }}{% if outcome.hint %}<br><span class="hint">{{ outcome.hint }}</span>{% endif %}</div>
+  {% else %}
+  <ul class="outcome">
+    {% if outcome.built %}
+    <li class="good">{{ outcome.built | length }} Send pack{{ "s" if outcome.built | length > 1 }} built:
+      {% for pack in outcome.built %}{% if pack.link %}<a href="{{ page.obsidian(pack.link) }}">{{ pack.job }}</a>{% else %}{{ pack.job }}{% endif %}{{ ", " if not loop.last }}{% endfor %}.
+      They open in Obsidian only.{% if outcome.unchanged %} {{ outcome.unchanged }} unchanged.{% endif %}</li>
+    {% else %}
+    <li>No new Send pack{% if outcome.unchanged %}; {{ outcome.unchanged }} unchanged{% endif %}.</li>
+    {% endif %}
+    {% if outcome.skipped %}<li>Dry run: nothing built for {{ names(outcome.skipped) }}.</li>{% endif %}
+    {% if outcome.sent %}<li>Recorded as sent: {{ names(outcome.sent) }}.</li>{% endif %}
+    {% if outcome.bad_draft %}<li>Sent back to be rewritten: {{ names(outcome.bad_draft) }}.</li>{% endif %}
+    {% if outcome.bad_fit %}<li>Rejected as a bad fit and closed: {{ names(outcome.bad_fit) }}.</li>{% endif %}
+    {% for n in outcome.needs %}<li class="bad">{{ n.job }} needs you: {{ n.text }}.</li>{% endfor %}
+    {% for n in outcome.fallbacks %}<li class="warn">{{ n.job }}: {{ n.text }}</li>{% endfor %}
+    {% for n in outcome.warnings %}<li class="warn">{{ n.job }}: same employer as {{ n.text }}.</li>{% endfor %}
+    {% for path, text in outcome.cv_errors %}<li class="bad">The CV file {{ path }} is ignored: {{ text }}</li>{% endfor %}
+    {% if outcome.unreadable %}<li class="bad">Could not read: {{ outcome.unreadable | join(", ") }}.</li>{% endif %}
+  </ul>
+  {% endif %}
+  {% else %}
+  <p class="prepare-state muted">Builds a Send pack for each approved Draft now, rather than at the next run.</p>
+  {% endif %}
+</section>

@@ -1,0 +1,46 @@
+{% from "icons.html" import icon %}{% from "switch.html" import switch %}
+<section class="card settings-card" id="settings-run" aria-labelledby="run-title">
+  <h2 class="accent" id="run-title">{{ icon("play") }} Run</h2>
+  <div class="setting-row">
+    <div class="setting-label">Dry run<small>Every step runs, but nothing is sent.</small></div>
+    {{ switch(dry_run, "dry_run", "/settings/set", {"note": run_note, "key": "dry_run", "card": "run"},
+              "#settings-run", "Dry run") }}
+  </div>
+  <form class="setting-row" hx-post="/settings/set" hx-target="#settings-run" hx-swap="outerHTML">
+    <label class="setting-label" for="schedule-time">Daily schedule<small>When the run starts each morning.</small></label>
+    <input type="hidden" name="note" value="{{ run_note }}">
+    <input type="hidden" name="key" value="schedule.time">
+    <input type="hidden" name="card" value="run">
+    <span class="setting-input">
+      <input id="schedule-time" type="time" name="value" value="{{ schedule_time }}" required>
+      <button class="button secondary" type="submit">Save</button>
+    </span>
+  </form>
+  {% if offer_reinstall or reinstall %}
+  <div class="reinstall-box">
+    <p>The new time takes effect once the schedule is installed again.</p>
+    {% include "settings_reinstall.html" %}
+  </div>
+  {% endif %}
+  <h3 class="caps-title">Models <small>the model each agent program runs</small></h3>
+  {% for m in models %}
+  <form class="setting-row" hx-post="/settings/set" hx-target="#settings-run" hx-swap="outerHTML">
+    <label class="setting-label" for="model-{{ m.name }}">{{ m.title }}<small>{% if m.in_use %}Used by the run. {% endif %}Default: {{ m.default }}.</small></label>
+    <input type="hidden" name="note" value="{{ run_note }}">
+    <input type="hidden" name="key" value="models.{{ m.name }}">
+    <input type="hidden" name="card" value="run">
+    <span class="setting-input">
+      <input id="model-{{ m.name }}" class="model" type="text" name="value" value="{{ m.value or m.default }}"
+             required spellcheck="false" autocomplete="off">
+      <button class="button secondary" type="submit">Save</button>
+    </span>
+  </form>
+  {% endfor %}
+  <h3 class="caps-title">Caps <small>set by the pipeline, read-only</small></h3>
+  <dl class="caps">
+    {% for name, limit, scope in caps %}
+    <div class="cap"><dt>{{ name }}</dt><dd><b>{{ limit }}</b> <span class="muted">per {{ scope }}</span></dd></div>
+    {% endfor %}
+  </dl>
+  <p class="muted small">Settings note: <a href="{{ page.obsidian(run_note) }}">{{ run_note }}</a></p>
+</section>

@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block head %}<link rel="stylesheet" href="/static/profiles.css">{% endblock %}
+{% block content %}
+<div class="profiles-toolbar">
+  {% include "profiles_notice.html" %}
+  <button class="button" type="button" data-open-dialog="new-profile">{{ icon("plus", 18) }}<span>New Profile</span></button>
+</div>
+<dialog class="modal" id="new-profile" aria-labelledby="new-profile-title">
+  <form class="new-profile-form" hx-post="{{ page.href('/profiles/new') }}" hx-encoding="multipart/form-data"
+        hx-target="#new-profile-notice" hx-swap="outerHTML" hx-disabled-elt="find button[type=submit]">
+    <header class="modal-head">
+      <div>
+        <h2 id="new-profile-title">New Profile</h2>
+        <p class="muted">A new job-search direction, set up from your CV and career documents.</p>
+      </div>
+      <button class="icon-button" type="button" data-close-dialog aria-label="Close">{{ icon("close", 20) }}</button>
+    </header>
+
+    <div class="modal-body">
+      <section class="step">
+        <span class="step-number" aria-hidden="true">1</span>
+        <div class="step-body">
+          <label class="step-title" for="new-profile-slug">Name the Profile</label>
+          <input class="text-input" id="new-profile-slug" name="slug" required autocomplete="off" spellcheck="false"
+                 pattern="[a-z][a-z0-9]*(-[a-z0-9]+)*" placeholder="e.g. menuisier or ia-btp"
+                 title="Lowercase letters and digits, one word or hyphenated">
+          <p class="hint">Lowercase, one word or hyphenated. Its folder will be <code>2-profiles/<span data-slug-preview>…</span>/</code></p>
+        </div>
+      </section>
+
+      <section class="step">
+        <span class="step-number" aria-hidden="true">2</span>
+        <div class="step-body">
+          <span class="step-title" id="new-profile-docs-title">Add your documents</span>
+          <label class="dropzone" aria-labelledby="new-profile-docs-title">
+            <input type="file" name="documents" multiple accept="{{ document_types }}" data-file-list="new-profile-docs">
+            {{ icon("upload", 28) }}
+            <span class="dropzone-main"><b>Choose files</b> or drop them here</span>
+            <span class="hint">PDF, Word, Markdown or text: your CVs (one per language is ideal) and anything about what you did and what you want next.</span>
+          </label>
+          <ul class="file-list" id="new-profile-docs" hidden></ul>
+          <p class="privacy">{{ icon("lock", 16) }}<span>Your documents stay private. Code reads them and removes your personal details before any AI sees them.</span></p>
+        </div>
+      </section>
+
+      <section class="step">
+        <span class="step-number" aria-hidden="true">3</span>
+        <div class="step-body">
+          <span class="step-title">CV to send with applications <span class="optional">Optional</span></span>
+          <p class="hint">A PDF attached to each Send pack. Without one, your AI can write a CV for this direction.</p>
+          <div class="cv-slots">
+            {% for language in languages %}
+            <label class="cv-slot">
+              <input type="file" name="cv_{{ language }}" accept=".pdf,application/pdf" data-file-name>
+              {{ icon("file", 22) }}
+              <span class="cv-slot-text">
+                <b>{{ language_names.get(language, language) }} CV</b>
+                <span class="cv-slot-file" data-empty="Choose a PDF">Choose a PDF</span>
+              </span>
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <div class="next-step">
+        <b>What happens next</b>
+        <span>The Profile waits for setup. Ask your AI to set it up (profile-setup skill): it proposes the searches and the scoring, and writes the Profile paused for you to check.</span>
+      </div>
+      {% with target = "new-profile-notice", notice = None %}{% include "profiles_notice.html" %}{% endwith %}
+    </div>
+
+    <footer class="modal-foot">
+      <button class="button secondary" type="button" data-close-dialog>Cancel</button>
+      <button class="button" type="submit">{{ icon("person", 16) }}<span class="when-idle">Add the Profile</span><span class="when-busy">Adding…</span></button>
+    </footer>
+  </form>
+</dialog>
+<div class="profiles-grid">
+  {% for item in waiting %}
+  <section class="card profile-card waiting" id="waiting-{{ item.slug }}" aria-labelledby="waiting-{{ item.slug }}-title">
+    <div class="profile-head">
+      <h2 class="accent" id="waiting-{{ item.slug }}-title">{{ icon("person") }}<span>{{ item.slug }}</span></h2>
+      <span class="badge amber">Waiting for setup</span>
+    </div>
+    <p>Asked on {{ item.requested }} with {{ item.documents }} document{{ "" if item.documents == 1 else "s" }}{% if item.cv_languages %} and a CV PDF in {{ item.cv_languages | join(", ") }}{% endif %}.</p>
+    <p class="muted">Ask your AI, in this vault: <b>“Set up the Profile {{ item.slug }}”</b>. It reads your anonymised background, asks you a few questions, then writes the Profile.</p>
+    <div class="profile-links">
+      <button class="button secondary danger-text" hx-post="{{ page.href('/profiles/remove') }}" hx-vals='{"slug": "{{ item.slug }}"}'
+              hx-prompt="Type {{ item.slug }} to cancel this Profile and delete its uploaded files." hx-target="#profiles-notice" hx-swap="outerHTML">Cancel</button>
+    </div>
+  </section>
+  {% endfor %}
+  {% for card in cards %}
+  {% include "profiles_card.html" %}
+  {% else %}
+  {% if not waiting %}<section class="card"><h2>No Profile yet</h2><p class="muted">A Profile is one job-search direction. Start one from your CV.</p>
+    <button class="button" type="button" data-open-dialog="new-profile">{{ icon("plus", 18) }}<span>New Profile</span></button></section>{% endif %}
+  {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(() => {
+  document.addEventListener("click", (event) => {
+    const opener = event.target.closest("[data-open-dialog]");
+    if (opener) document.getElementById(opener.dataset.openDialog)?.showModal();
+    const closer = event.target.closest("[data-close-dialog]");
+    if (closer) closer.closest("dialog")?.close();
+  });
+  const dialog = document.getElementById("new-profile");
+  // A click on the backdrop (the dialog itself, outside its form) closes it.
+  dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+  const slug = dialog.querySelector("[name=slug]");
+  const preview = dialog.querySelector("[data-slug-preview]");
+  slug.addEventListener("input", () => { preview.textContent = slug.value.trim().toLowerCase() || "…"; });
+  dialog.addEventListener("change", (event) => {
+    const input = event.target;
+    if (input.dataset.fileList) {
+      const list = document.getElementById(input.dataset.fileList);
+      list.replaceChildren(...[...input.files].map((file) => {
+        const item = document.createElement("li");
+        item.textContent = file.name;
+        return item;
+      }));
+      list.hidden = !input.files.length;
+    }
+    if ("fileName" in input.dataset) {
+      const label = input.closest(".cv-slot");
+      const name = label.querySelector(".cv-slot-file");
+      name.textContent = input.files[0]?.name || name.dataset.empty;
+      label.classList.toggle("chosen", !!input.files.length);
+    }
+  });
+  for (const zone of dialog.querySelectorAll(".dropzone, .cv-slot")) {
+    zone.addEventListener("dragenter", () => zone.classList.add("over"));
+    for (const name of ["dragleave", "drop"]) zone.addEventListener(name, () => zone.classList.remove("over"));
+  }
+})();
+</script>
+{% endblock %}

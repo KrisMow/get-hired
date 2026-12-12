@@ -1,0 +1,25 @@
+{# Source health: included in runs.html, served alone by /runs/health when a job ends. #}
+<section class="card" id="source-health" aria-labelledby="health-title"
+         hx-get="{{ page.href('/runs/health') }}" hx-trigger="run-ended from:body" hx-swap="outerHTML">
+  <h2 id="health-title" class="runs-title">Source health</h2>
+  <table class="data health">
+    <tbody>
+    {% for source in health %}
+    <tr class="{{ 'muted' if not source.enabled }}">
+      <td><span class="dot {{ 'live' if source.enabled and source.ok is not false else ('red' if source.ok is false else 'off') }}"></span> {{ source.label }}</td>
+      {% if not source.enabled %}
+      <td colspan="3" class="muted">Off</td>
+      {% elif source.fetched %}
+      <td class="when">{{ source.fetched | local_time }}</td>
+      <td class="new">{{ source.new }} new</td>
+      <td>{% if source.ok %}<span class="badge green">OK</span>{% else %}<span class="badge red">{{ source.code or "failed" }}</span>{% endif %}</td>
+      {% else %}
+      <td colspan="3" class="muted">Not fetched yet</td>
+      {% endif %}
+    </tr>
+    {% else %}
+    <tr><td class="muted">No Source in 3-settings/sources.md.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>

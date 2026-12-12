@@ -1,0 +1,41 @@
+{
+ "attempts": [
+  {
+   "steps": [
+    {
+     "tool": "Bash",
+     "input": {
+      "command": "python -m jobpipe.tools.fetch_alerts"
+     },
+     "result": {
+      "ok": true,
+      "data": {},
+      "checks": [
+       "x"
+      ],
+      "cost_eur": 0
+     }
+    },
+    {
+     "tool": "Bash",
+     "input": {
+      "command": "python -m jobpipe.tools.fetch_full_text --posting-id p-6"
+     },
+     "result": {
+      "ok": true,
+      "data": {},
+      "checks": [
+       "x"
+      ],
+      "cost_eur": 0.001
+     }
+    }
+   ],
+   "summary": {
+    "escalations": [],
+    "notes": "Quiet day."
+   },
+   "cost_usd": 0.05
+  }
+ ]
+}

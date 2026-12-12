@@ -1,0 +1,8 @@
+{% from "icons.html" import icon %}<div class="foot-block" id="sidebar-profiles"{% if oob %} hx-swap-oob="true"{% endif %}>
+  <div class="foot-title">Profiles</div>
+  {% for profile in page.profiles if profile.enabled %}
+  <div class="foot-row">{{ icon("target", 16) }}<span><b class="slug">{{ profile.slug }}</b>{% if profile.town %} · {{ profile.town }}{% endif %}</span></div>
+  {% else %}
+  <div class="foot-row muted">No Profile on</div>
+  {% endfor %}
+</div>

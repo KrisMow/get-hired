@@ -1,0 +1,6 @@
+{# The answer to a step: the panel with its result, and the row and tiles swapped in
+   (the row inside a template, so the browser keeps a lone <tr>). #}
+{% from "applications_parts.html" import tiles, row %}
+{% include "applications_panel.html" %}
+<template>{{ row(panel.row, page, true, oob=true) }}</template>
+{{ tiles(screen.tiles, oob=true) }}

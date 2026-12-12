@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="/static/settings.css">{% endblock %}
+{% block content %}
+{% include "settings_notice.html" %}
+<div class="settings-grid">
+  <div class="settings-column">{% include "settings_run.html" %}</div>
+  <div class="settings-column">
+    {% include "settings_scoring.html" %}
+    {% include "settings_jev.html" %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% from "icons.html" import icon %}{% from "switch.html" import switch %}
+<section class="card profile-card{{ ' paused' if not card.enabled }}{{ ' chosen' if card.slug == page.profile }}" id="profile-{{ card.slug }}" aria-labelledby="profile-{{ card.slug }}-title">
+  <div class="profile-head">
+    <h2 class="accent" id="profile-{{ card.slug }}-title"><a href="{{ page.href('/profiles', profile=card.slug) }}" title="Show {{ card.slug }} on every screen">{{ icon("person") }}<span>{{ card.slug }}</span></a></h2>
+    <span class="profile-state">
+      {% if card.enabled %}<span class="state"><span class="dot live"></span>On</span>{% else %}<span class="badge grey">Paused</span>{% endif %}
+      {{ switch(card.enabled, "enabled", "/profiles/enabled", {"slug": card.slug}, "#profile-" ~ card.slug, "Profile " ~ card.slug ~ " on") }}
+    </span>
+  </div>
+  {% if card.error %}
+  <div class="notice error">{{ card.error.text }}{% if card.error.hint %} {{ card.error.hint }}{% endif %}</div>
+  {% endif %}
+  <div class="profile-where">
+    {% if card.roles %}<div class="profile-line">{{ icon("target", 18) }}<span>{{ card.roles | join(" · ") }}</span></div>{% endif %}
+    {% if card.town %}<div class="profile-line">{{ icon("pin", 18) }}<span>{{ card.town }}</span></div>{% endif %}
+  </div>
+  <div class="profile-counts">
+    <a class="count" href="{{ page.href('/triage', profile=card.slug) }}"><span class="count-number" data-count="found">{{ card.found }}</span><span class="count-label">Postings found</span></a>
+    <a class="count" href="{{ page.href('/triage', profile=card.slug) }}"><span class="count-number amber" data-count="triage">{{ card.in_triage }}</span><span class="count-label">In Triage</span></a>
+    <a class="count" href="{{ page.href('/applications', profile=card.slug) }}"><span class="count-number cyan" data-count="applications">{{ card.applications }}</span><span class="count-label">Applications</span></a>
+  </div>
+  <div class="profile-parts">
+    <div class="profile-part">
+      <h3>Queries</h3>
+      {% for label, count in card.queries %}
+      <div class="part-row"><span>{{ label }}</span><span class="muted">{{ count }} quer{{ "y" if count == 1 else "ies" }}</span></div>
+      {% else %}
+      <div class="part-row muted">No query</div>
+      {% endfor %}
+    </div>
+    <div class="profile-part">
+      <h3>Scoring</h3>
+      <div class="part-row"><span>Shortlist at</span><b>{{ "%g" | format(card.shortlist) if card.shortlist is not none else "–" }}</b></div>
+      <div class="part-row"><span>Archive below</span><b>{{ "%g" | format(card.archive) if card.archive is not none else "–" }}</b></div>
+      <div class="part-row"><span>Pay target</span>{% if card.pay_target is not none %}<b>{{ "{:,.0f}".format(card.pay_target) }} <small class="muted">€ net/month</small></b>{% else %}<span class="muted">off</span>{% endif %}</div>
+    </div>
+    <div class="profile-part">
+      <h3>CV</h3>
+      {% for cv in card.cvs %}
+      <div class="part-row">
+        <span>{{ cv.name }} <small class="muted">{{ cv.versions }} version{{ "" if cv.versions == 1 else "s" }}</small></span>
+        {% if cv.facts %}<span class="badge green" data-facts="{{ cv.language }}">CV facts</span>{% else %}<span class="badge grey">No CV facts</span>{% endif %}
+      </div>
+      {% if cv.current %}<div class="cv-file" title="The current CV: named here, never opened">{{ cv.current }}</div>{% else %}<div class="cv-file muted">No PDF</div>{% endif %}
+      {% else %}
+      <div class="part-row muted">No CV</div>
+      {% endfor %}
+      {% for name, error in card.misnamed %}
+      <div class="cv-misnamed" title="{{ error }}"><span class="badge amber">Not attached</span> {{ name }}</div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="profile-links">
+    <span class="muted">Open in Obsidian:</span>
+    <a href="{{ page.obsidian(card.search_note) }}">{{ icon("external", 16) }}Search</a>
+    <a href="{{ page.obsidian(card.scoring_note) }}">{{ icon("external", 16) }}Scoring</a>
+    <a href="{{ page.obsidian(card.triage_note) }}">{{ icon("external", 16) }}Triage</a>
+    <button class="button secondary danger-text remove-profile" hx-post="{{ page.href('/profiles/remove') }}" hx-vals='{"slug": "{{ card.slug }}"}'
+            hx-prompt="Remove the Profile {{ card.slug }}? Its folder (search, scoring, CVs, CV facts) is deleted for good. Type {{ card.slug }} to confirm."
+            hx-target="#profiles-notice" hx-swap="outerHTML">Remove</button>
+  </div>
+</section>

@@ -1,0 +1,10 @@
+{# What the last toggle, add or remove said (`target`: the New Profile form's own): "Saved to <note>", or the command's detail and hint. #}
+<div id="{{ target or 'profiles-notice' }}" class="profiles-notice"{% if oob %} hx-swap-oob="true"{% endif %} role="status">
+  {% if notice %}
+  {% if notice.ok %}
+  <span class="saved"><span class="saved-mark" aria-hidden="true">✓</span>{{ notice.text }}</span>
+  {% else %}
+  <div class="notice error">{{ notice.text }}{% if notice.hint %} {{ notice.hint }}{% endif %}</div>
+  {% endif %}
+  {% endif %}
+</div>

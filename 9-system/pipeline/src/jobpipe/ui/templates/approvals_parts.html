@@ -1,0 +1,56 @@
+{# The Approvals screen's tiles and Draft list; both are swapped in again after a decision. #}
+{% macro doc_icon(size=26) -%}
+<svg viewBox="0 0 24 24" width="{{ size }}" height="{{ size }}" aria-hidden="true"><path d="M6 2h8l5 5v15H6z" fill="currentColor"/><path d="M14 2v5h5" fill="none" stroke="#0b2a33" stroke-width="1.5"/><path d="M9 12h7M9 15h7M9 18h5" stroke="#0b2a33" stroke-width="1.6"/></svg>
+{%- endmacro %}
+
+{% macro warn_icon(size=22) -%}
+<svg viewBox="0 0 24 24" width="{{ size }}" height="{{ size }}" aria-hidden="true"><path d="M12 2 23 21H1z" fill="currentColor"/><path d="M12 9v5" stroke="#2a1300" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.4" fill="#2a1300"/></svg>
+{%- endmacro %}
+
+{% macro tick_icon(size=22, round=true) -%}
+<svg viewBox="0 0 24 24" width="{{ size }}" height="{{ size }}" aria-hidden="true">{% if round %}<circle cx="12" cy="12" r="11" fill="currentColor"/>{% else %}<rect x="2" y="2" width="20" height="20" rx="4" fill="currentColor"/>{% endif %}<polyline points="7 12.5 10.5 16 17 8.5" fill="none" stroke="#0b2a33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{%- endmacro %}
+
+{% macro tiles(t, oob=false) -%}
+<div class="tiles approvals-tiles" id="approvals-tiles"{% if oob %} hx-swap-oob="true"{% endif %}>
+  <section class="card tile">
+    <h2>{{ "Draft" if t.waiting == 1 else "Drafts" }} waiting</h2>
+    <div class="tile-row"><div class="big-number" data-testid="tile-waiting">{{ t.waiting }}</div><span class="tile-icon doc">{{ doc_icon(64) }}</span></div>
+  </section>
+  <section class="card tile">
+    <h2>Flagged by QA</h2>
+    <div class="tile-row"><div class="big-number" data-testid="tile-flagged">{{ t.flagged }}</div><span class="tile-icon warn">{{ warn_icon(68) }}</span></div>
+  </section>
+  <section class="card tile">
+    <h2>Approved, Send pack ready</h2>
+    <div class="tile-row"><div class="big-number" data-testid="tile-ready">{{ t.ready }}</div><span class="tile-icon ok">{{ tick_icon(64) }}</span></div>
+  </section>
+</div>
+{%- endmacro %}
+
+{% macro draft_list(items, page, selected=none, oob=false) -%}
+<section class="card draft-list" id="draft-list" aria-labelledby="draft-list-title"{% if oob %} hx-swap-oob="true"{% endif %}>
+  <h2 id="draft-list-title" class="accent">{{ doc_icon() }} Draft Applications ({{ items | length }})</h2>
+  {% if items %}
+  <ol class="drafts">
+    {% for item in items %}
+    {% set badge = item.badge %}
+    <li id="draft-{{ item.pid }}" class="draft-item {{ badge[1] }}{% if item.pid == selected %} selected{% endif %}"
+        hx-get="{{ page.href('/approvals/' ~ item.pid ~ '/panel') }}" hx-target="#draft-preview" hx-swap="outerHTML"
+        hx-push-url="{{ page.href('/approvals', row=item.pid) }}">
+      <div class="draft-main">
+        <a class="draft-job" href="{{ page.href('/approvals', row=item.pid) }}">{{ item.job }}</a>
+        <span class="draft-company">{{ item.company or "-" }} <span class="slug">· {{ item.profile or "no Profile" }}</span></span>
+      </div>
+      <div class="draft-badges">
+        <span class="badge {{ badge[1] }} qa">{{ badge[0] }}</span>
+        {% if item.rejection %}<span class="badge red">rejected: {{ item.rejection }}</span>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}
+  <p class="muted">No Draft is waiting for Approval{% if page.profile %} under {{ page.profile }}{% endif %}. A Draft shows here once it has passed QA or been flagged.</p>
+  {% endif %}
+</section>
+{%- endmacro %}

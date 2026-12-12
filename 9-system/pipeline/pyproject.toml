@@ -1,0 +1,72 @@
+[project]
+name = "jobpipe"
+version = "0.1.0"
+description = "Job search pipeline tools that run inside the get-hired Obsidian vault"
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.12",
+    # The headless browser some job boards need (WTTJ's job pages, APEC). After
+    # installing it, fetch the browser once: `python -m camoufox fetch`.
+    "camoufox>=0.5.9",
+    "fastapi>=0.165.1",
+    "jinja2>=3.1.6",
+    "pypdf>=7.3.1",
+    "python-dotenv>=1.0",
+    "python-multipart>=0.0.34",
+    "pyyaml>=6",
+    "uvicorn>=0.55.0",
+]
+
+[project.scripts]
+jobpipe-sample-fetch = "jobpipe.tools.sample_fetch:main"
+jobpipe-fetch-alerts = "jobpipe.tools.fetch_alerts:main"
+jobpipe-fetch-france-travail = "jobpipe.tools.fetch_france_travail:main"
+jobpipe-fetch-hellowork = "jobpipe.tools.fetch_hellowork:main"
+jobpipe-fetch-meteojob = "jobpipe.tools.fetch_meteojob:main"
+jobpipe-fetch-free-work = "jobpipe.tools.fetch_free_work:main"
+jobpipe-fetch-wttj = "jobpipe.tools.fetch_wttj:main"
+jobpipe-fetch-apec = "jobpipe.tools.fetch_apec:main"
+jobpipe-add-sightings = "jobpipe.tools.add_sightings:main"
+jobpipe-run = "jobpipe.run:main"
+jobpipe-schedule = "jobpipe.schedule:main"
+jobpipe-fetch-full-text = "jobpipe.tools.fetch_full_text:main"
+jobpipe-enrich-company = "jobpipe.tools.enrich_company:main"
+jobpipe-anonymise-cv = "jobpipe.tools.anonymise_cv:main"
+jobpipe-triage-sweep = "jobpipe.tools.triage_sweep:main"
+jobpipe-draft-brief = "jobpipe.tools.draft_brief:main"
+jobpipe-write-draft = "jobpipe.tools.write_draft:main"
+jobpipe-score-postings = "jobpipe.tools.score_postings:main"
+jobpipe-process-approvals = "jobpipe.tools.process_approvals:main"
+jobpipe-send-digest = "jobpipe.tools.send_digest:main"
+jobpipe-track-applications = "jobpipe.tools.track_applications:main"
+jobpipe-merge-duplicates = "jobpipe.tools.merge_duplicates:main"
+jobpipe-probe-questions = "jobpipe.tools.probe_questions:main"
+jobpipe-write-profile = "jobpipe.tools.write_profile:main"
+jobpipe-profiles = "jobpipe.tools.profiles:main"
+jobpipe-read-background = "jobpipe.tools.read_background:main"
+jobpipe-decide = "jobpipe.tools.decide:main"
+jobpipe-settings = "jobpipe.tools.settings:main"
+jobpipe-ui = "jobpipe.ui.cli:main"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.0",
+    "mypy>=1.10",
+    "pytest>=8",
+    "types-pyyaml>=6.0.12.20261122",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jobpipe"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]

@@ -1,0 +1,38 @@
+{#- The side panel of the selected Posting: in triage.html, and answered alone when a
+    row is clicked. -#}
+{% from "icons.html" import icon %}
+{%- if selected %}{% set item = selected %}
+<h2 class="accent">Job ad</h2>
+<h3 class="panel-job">{{ item.title }}</h3>
+<p class="muted">{{ item.company }}{% if item.town %} · {{ item.town }}{% endif %}{% if item.contract %} · {{ item.contract }}{% endif %}</p>
+<div class="ad-text">{{ item.text or "No text was fetched for this ad." }}</div>
+{% if item.url %}<p><a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ icon("external", 16) }} See the original ad</a></p>{% endif %}
+
+<h2 class="accent">Gates{% if item.profile %} <span class="muted small">for {{ item.profile }}</span>{% endif %}</h2>
+{% if item.gates %}
+<table class="gates" data-testid="gates">
+  {% for gate in item.gates %}
+  <tr><td>{{ gate.name }}</td><td><span class="badge {{ 'amber' if gate.unsure else 'green' if gate.answer == 'Yes' else 'red' }}">{{ gate.answer }}</span></td>
+    <td class="muted small">{% if gate.passes is not none %}{{ '%.0f' % (gate.passes * 100) }}% sure it passes{% endif %}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="muted">No Profile has judged its Gates yet.</p>{% endif %}
+
+<h2 class="accent">Must-haves</h2>
+{% if item.must_cov is not none or item.hard_miss is not none %}
+<p class="coverage">
+  {% if item.must_cov is not none %}<span>{{ '%.0f' % (item.must_cov * 100) }}% met</span>{% endif %}
+  {% if item.hard_miss is not none %}<span>{{ item.hard_miss }} missed</span>{% endif %}
+  {% if item.nice_cov is not none %}<span>{{ '%.0f' % (item.nice_cov * 100) }}% of nice-to-haves met</span>{% endif %}
+</p>
+{% else %}<p class="muted">No must-haves to check in this ad.</p>{% endif %}
+
+{% if item.flags %}
+<h2 class="accent">Flags</h2>
+<ul class="flags">{% for flag in item.flags %}<li><span>{{ flag.name }}</span><b>{{ flag.value }}</b></li>{% endfor %}</ul>
+{% endif %}
+
+<p class="panel-foot"><a class="obsidian" href="{{ page.obsidian(item.note) }}">{{ icon("external", 18) }} Open in Obsidian</a></p>
+{%- else %}
+<p class="muted">Pick a row to read its ad.</p>
+{%- endif %}

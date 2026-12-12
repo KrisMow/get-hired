@@ -1,0 +1,75 @@
+{
+  "status": 200,
+  "body": {
+    "numeroOffre": "Offre n° 198PQRS",
+    "intituleOffre": "Développeur intégration API (H/F)",
+    "codeRome": "M1805",
+    "appellationRome": "Développeur / Développeuse informatique",
+    "descriptif": "Mission de 12 mois : développer et maintenir les connecteurs API de nos clients industriels à Blagnac. Travail sur site.",
+    "lieuTravail": {
+      "libelleLieuTravail": "Blagnac",
+      "libelleCommuneLieuTravail": "Blagnac",
+      "codePostalLieuTravail": "31700",
+      "codeDepartementLieuTravail": "31",
+      "syntheseLieuTravail": "31 - Blagnac"
+    },
+    "libelleCodeLieuTravail": "Blagnac (31)",
+    "deplacement": null,
+    "syntheseContrat": "CDD - 12 Mois",
+    "syntheseHoraire": null,
+    "salaire": "Annuel de 36000.0 Euros à 40000.0 Euros",
+    "listeAvantages": [],
+    "qualification": "Technicien",
+    "publicCible": null,
+    "descriptionEntreprise": null,
+    "syntheseSecteurActivite": "Programmation informatique",
+    "experienceProfil": {
+      "experience": "3 An(s)",
+      "estUneExperienceIndispensable": true
+    },
+    "experience": {
+      "syntheseExperience": null,
+      "codeExperiencePro": "S"
+    },
+    "flagManqueDeCandidats": false,
+    "listeFormation": [],
+    "listeCompetence": [
+      {
+        "libelleCompetence": "Intégrer des API",
+        "estUneCompetenceIndispensable": false
+      }
+    ],
+    "listeSavoirEtre": [
+      "Faire preuve d'autonomie"
+    ],
+    "listeLangue": [],
+    "listePermis": [],
+    "conditionTravailPoste": {
+      "libelleConditionTravail": null,
+      "commentaireConditionTravail": null,
+      "listeLibelleTypeHoraire": [
+        "35H/semaine",
+        "Travail en journée"
+      ],
+      "listeLibelleConditionExerciceHoraire": null,
+      "flagAccesTravailleursHandicapes": false
+    },
+    "etablissement": {
+      "adresseNonDisponible": false,
+      "libelleEnseigne": "Aéro Connect",
+      "descriptionEtablissement": "",
+      "syntheseSecteurActivite": "",
+      "effectif": null,
+      "urlEntreprise": null,
+      "flagUrlEntrepriseInvalide": false,
+      "flagEntrepriseAdaptee": false
+    },
+    "codeTypeAffichageCoordonneesRecruteur": "N",
+    "listeOperationNationale": [],
+    "logo": null,
+    "flagOffrePartenaireAOM": false,
+    "dateDerniereModification": "28 novembre 2026",
+    "flagHandiEngage": false,
+    "flagTransitionEcologique": false
+  }
+}

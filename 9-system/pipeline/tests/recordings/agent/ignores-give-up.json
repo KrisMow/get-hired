@@ -1,0 +1,27 @@
+{
+ "attempts": [
+  {
+   "steps": [
+    {
+     "tool": "Bash",
+     "input": {
+      "command": "python -m jobpipe.tools.enrich_company --posting-id p-5"
+     },
+     "result": {
+      "type": "https://jobpipe.local/errors/E102",
+      "code": "E102",
+      "next_step": "give_up",
+      "attempt": 1,
+      "max_attempts": 4,
+      "posting_id": "p-5"
+     },
+     "repeat": 2,
+     "sleep": 0.02
+    }
+   ],
+   "summary": {
+    "escalations": []
+   }
+  }
+ ]
+}

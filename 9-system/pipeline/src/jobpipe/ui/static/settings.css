@@ -1,0 +1,56 @@
+/* The Settings screen (templates/settings*.html). */
+
+.settings-notice { min-height: 34px; margin: -6px 0 10px; display: flex; align-items: center; }
+.settings-notice .notice { margin: 0; flex: 1; }
+.settings-notice .saved { color: #d6f5a6; font-size: 18px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; }
+.saved-mark {
+  display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--green); color: var(--bg-deep); font-size: 15px; font-weight: 800;
+}
+
+.settings-grid {
+  display: grid; gap: var(--gap); align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+}
+.settings-column { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+.settings-card h2 { display: flex; align-items: center; gap: 10px; font-size: 24px; }
+.settings-card .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.profile-pick { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+.profile-pick select, .setting-input input {
+  background: var(--bg-deep); color: var(--text); border: 1px solid var(--border-soft);
+  border-radius: var(--radius-small); padding: 7px 10px; font: inherit;
+}
+
+.setting-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px 0; border-bottom: 1px solid var(--border-soft);
+}
+.setting-row.off .setting-label { color: var(--muted); }
+.setting-label { font-size: 18px; font-weight: 600; display: flex; flex-direction: column; gap: 2px; }
+.setting-label small { color: var(--muted); font-size: 13px; font-weight: 400; }
+.setting-input { display: inline-flex; align-items: center; gap: 10px; flex: none; }
+.setting-input input[type="time"] { font-size: 18px; color-scheme: dark; }
+.setting-input .number { width: 86px; text-align: right; font-size: 17px; }
+.setting-input .number.wide { width: 110px; }
+.setting-input .model { width: 160px; font-size: 16px; font-family: var(--mono, monospace); }
+.setting-input .unit { color: var(--muted); font-size: 14px; }
+.slider { width: 180px; accent-color: var(--cyan); padding: 0 !important; border: 0 !important; background: none !important; }
+
+.reinstall-box { margin: 12px 0 4px; padding: 12px 14px; border: 1px solid var(--amber); border-radius: var(--radius-small); background: rgba(245, 165, 36, 0.08); }
+.reinstall-box p { margin: 0 0 10px; color: var(--amber); }
+#reinstall { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+#reinstall .notice { margin: 0; flex-basis: 100%; }
+
+.caps-title { margin: 18px 0 6px; font-size: 17px; }
+.caps-title small { color: var(--muted); font-weight: 400; font-size: 13px; }
+.caps { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cap { padding: 8px 12px; border: 1px solid var(--border-soft); border-radius: var(--radius-small); background: rgba(10, 30, 38, 0.35); }
+.cap dt { color: var(--muted); font-size: 13px; }
+.cap dd { margin: 2px 0 0; font-size: 16px; }
+.settings-card .small { font-size: 13px; margin: 12px 0 0; }
+.settings-card a { color: var(--cyan); }
+
+/* No up/down arrows on the number fields: they step in whole numbers. */
+.setting-input .number { appearance: textfield; -moz-appearance: textfield; }
+.setting-input .number::-webkit-outer-spin-button,
+.setting-input .number::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }

@@ -1,0 +1,4 @@
+{# The answer to one change: its card drawn again from the vault, the notice and the
+   header's status line (out of band). #}
+{% include "settings_" ~ card ~ ".html" %}
+{% with oob = True %}{% include "settings_notice.html" %}{% include "status_line.html" %}{% endwith %}

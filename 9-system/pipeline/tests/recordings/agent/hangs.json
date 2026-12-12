@@ -1,0 +1,26 @@
+{
+ "attempts": [
+  {
+   "steps": [
+    {
+     "tool": "Bash",
+     "input": {
+      "command": "python -m jobpipe.tools.fetch_alerts"
+     },
+     "result": {
+      "ok": true,
+      "data": {},
+      "checks": [
+       "x"
+      ],
+      "cost_eur": 0
+     },
+     "sleep": 30
+    }
+   ],
+   "summary": {
+    "escalations": []
+   }
+  }
+ ]
+}

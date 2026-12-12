@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "approvals_parts.html" import tiles, draft_list %}
+{% block head %}<link rel="stylesheet" href="/static/approvals.css">{% endblock %}
+{% block content %}
+{{ tiles(screen.tiles) }}
+<div class="approvals-grid">
+  <div class="approvals-left">
+    {{ draft_list(screen.items, page, preview.item.pid if preview else none) }}
+    {% include "approvals_prepare.html" %}
+  </div>
+  {% include "approvals_preview.html" %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener("htmx:beforeRequest", function (event) {
+  var item = event.target.closest && event.target.closest("li.draft-item");
+  if (!item) return;
+  document.querySelectorAll("li.draft-item.selected").forEach(function (i) { i.classList.remove("selected"); });
+  item.classList.add("selected");
+});
+</script>
+{% endblock %}

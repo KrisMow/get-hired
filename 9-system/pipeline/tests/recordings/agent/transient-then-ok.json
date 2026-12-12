@@ -1,0 +1,47 @@
+{
+ "attempts": [
+  {
+   "steps": [
+    {
+     "tool": "Bash",
+     "input": {
+      "command": "python -m jobpipe.tools.fetch_full_text --posting-id p-4"
+     },
+     "result": {
+      "type": "https://jobpipe.local/errors/E202",
+      "code": "E202",
+      "next_step": "wait",
+      "attempt": 1,
+      "max_attempts": 4,
+      "retry_after": 30,
+      "posting_id": "p-4"
+     }
+    }
+   ],
+   "summary": {
+    "escalations": []
+   }
+  },
+  {
+   "steps": [
+    {
+     "tool": "Bash",
+     "input": {
+      "command": "python -m jobpipe.tools.fetch_full_text --posting-id p-4"
+     },
+     "result": {
+      "ok": true,
+      "data": {},
+      "checks": [
+       "x"
+      ],
+      "cost_eur": 0
+     }
+    }
+   ],
+   "summary": {
+    "escalations": []
+   }
+  }
+ ]
+}

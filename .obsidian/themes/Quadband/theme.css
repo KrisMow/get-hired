@@ -1,0 +1,419 @@
+/* ==========================================================================
+ *  QUADBAND — Obsidian Theme
+ *  Inspired by Retro 4-Stripe Cylindrical Infographic Art
+ *  ========================================================================== */
+
+:root {
+    /* Palette Tokens */
+    --qb-petrol-deep: #0e384d;
+    --qb-petrol: #145270;
+    --qb-petrol-light: #1c6d94;
+
+    --qb-cream-bright: #faf3e0;
+    --qb-cream: #f4ead0;
+    --qb-cream-muted: #d8ccb0;
+
+    --qb-orange: #f26419;
+    --qb-orange-amber: #f28c18;
+    --qb-orange-deep: #c4470c;
+
+    --qb-ink-deep: #0b0f15;
+    --qb-ink: #111720;
+    --qb-ink-elevated: #19222e;
+    --qb-ink-soft: #253242;
+
+    --qb-cyan: #52b7d1;
+    --qb-cyan-bright: #6ecbe3;
+    --qb-cyan-deep: #378ca3;
+
+    /* 4-Stripe Signature Gradient */
+    --qb-quad-stripe: linear-gradient(
+        90deg,
+        var(--qb-cream) 0% 25%,
+                                      var(--qb-orange) 25% 50%,
+                                      var(--qb-ink-deep) 50% 75%,
+                                      var(--qb-cyan) 75% 100%
+    );
+
+    /* Typography */
+    --font-text-theme: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-interface-theme: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-monospace-theme: "JetBrains Mono", "Fira Code", "SFMono-Regular", monospace;
+
+    /* Structural Geometry (Cylindrical / Pill feel) */
+    --radius-s: 6px;
+    --radius-m: 10px;
+    --radius-l: 14px;
+    --radius-xl: 20px;
+    --checkbox-radius: 50%;
+
+    /* Heading Sizing & Weights */
+    --h1-weight: 800;
+    --h2-weight: 700;
+    --h3-weight: 700;
+    --h4-weight: 600;
+    --h5-weight: 600;
+    --h6-weight: 600;
+
+    /* Accent HSL (Tangerine Orange) */
+    --accent-h: 21;
+    --accent-s: 89%;
+    --accent-l: 52%;
+}
+
+/* ==========================================================================
+ *  DARK THEME — Midnight Ink & Petrol Blue
+ *  ========================================================================== */
+.theme-dark {
+    color-scheme: dark;
+
+    /* Backgrounds */
+    --background-primary: var(--qb-ink);
+    --background-primary-alt: var(--qb-ink-elevated);
+    --background-secondary: var(--qb-petrol-deep);
+    --background-secondary-alt: #0a2b3c;
+    --background-modifier-hover: rgba(82, 183, 209, 0.14);
+    --background-modifier-active-hover: rgba(242, 100, 25, 0.22);
+    --background-modifier-border: rgba(82, 183, 209, 0.2);
+    --background-modifier-border-hover: rgba(82, 183, 209, 0.4);
+    --background-modifier-border-focus: var(--qb-orange);
+    --background-modifier-form-field: var(--qb-ink-deep);
+    --background-modifier-cover: rgba(11, 15, 21, 0.78);
+
+    /* Chrome */
+    --ribbon-background: #0a2c3d;
+    --ribbon-background-collapsed: #0a2c3d;
+    --titlebar-background: #0a2c3d;
+    --titlebar-background-focused: #0d364a;
+    --tab-container-background: #0d364a;
+    --tab-background-active: var(--qb-ink);
+    --divider-color: rgba(82, 183, 209, 0.18);
+
+    /* Text */
+    --text-normal: var(--qb-cream);
+    --text-muted: #a6c4d1;
+    --text-faint: #678b9c;
+    --text-on-accent: var(--qb-cream-bright);
+    --text-on-accent-inverted: var(--qb-ink-deep);
+    --text-accent: var(--qb-cyan-bright);
+    --text-accent-hover: var(--qb-orange);
+    --text-selection: rgba(82, 183, 209, 0.28);
+    --text-highlight-bg: rgba(242, 140, 24, 0.3);
+
+    /* Interactive */
+    --interactive-normal: var(--qb-petrol);
+    --interactive-hover: var(--qb-petrol-light);
+    --interactive-accent: var(--qb-orange);
+    --interactive-accent-hover: var(--qb-orange-amber);
+
+    /* Headings (Mapped to the 4 Stripes) */
+    --h1-color: var(--qb-orange);
+    --h2-color: var(--qb-cyan);
+    --h3-color: var(--qb-cream-bright);
+    --h4-color: var(--qb-orange-amber);
+    --h5-color: var(--qb-cyan-bright);
+    --h6-color: var(--qb-cream-muted);
+
+    /* Bold / Italic */
+    --bold-color: var(--qb-cream-bright);
+    --italic-color: var(--qb-cyan-bright);
+
+    /* Links */
+    --link-color: var(--qb-cyan);
+    --link-color-hover: var(--qb-orange);
+    --link-external-color: var(--qb-orange-amber);
+    --link-external-color-hover: var(--qb-cyan-bright);
+    --link-unresolved-color: #7c9aa8;
+
+    /* Tags */
+    --tag-color: var(--qb-ink-deep);
+    --tag-background: var(--qb-cyan);
+    --tag-background-hover: var(--qb-orange);
+
+    /* Code & Blockquotes */
+    --code-background: var(--qb-ink-deep);
+    --code-normal: var(--qb-cream);
+    --blockquote-border-color: var(--qb-orange);
+    --blockquote-background-color: rgba(20, 82, 112, 0.22);
+
+    /* Navigation */
+    --nav-item-color: #c7dce6;
+    --nav-item-color-hover: var(--qb-cream-bright);
+    --nav-item-color-active: var(--qb-cream-bright);
+    --nav-item-background-hover: rgba(82, 183, 209, 0.14);
+    --nav-item-background-active: var(--qb-orange);
+
+    /* Graph & Spectrum Colors (RGB & Hex) */
+    --color-red: #f26419;
+    --color-orange: #f28c18;
+    --color-yellow: #f4ead0;
+    --color-green: #52b7d1;
+    --color-cyan: #6ecbe3;
+    --color-blue: #1c6d94;
+    --color-purple: #378ca3;
+    --color-pink: #e05313;
+
+    --callout-default: 82, 183, 209;
+    --callout-info: 82, 183, 209;
+    --callout-tip: 242, 140, 24;
+    --callout-warning: 242, 100, 25;
+    --callout-error: 224, 83, 19;
+    --callout-success: 110, 203, 227;
+    --callout-quote: 244, 234, 208;
+}
+
+/* ==========================================================================
+ *  LIGHT THEME — Warm Cream Paper & Petrol Accents
+ *  ========================================================================== */
+.theme-light {
+    color-scheme: light;
+
+    /* Backgrounds */
+    --background-primary: var(--qb-cream-bright);
+    --background-primary-alt: #f1e6ca;
+    --background-secondary: #ebe0c2;
+    --background-secondary-alt: #e1d4b0;
+    --background-modifier-hover: rgba(20, 82, 112, 0.09);
+    --background-modifier-active-hover: rgba(242, 100, 25, 0.14);
+    --background-modifier-border: rgba(17, 23, 32, 0.14);
+    --background-modifier-border-hover: rgba(20, 82, 112, 0.35);
+    --background-modifier-border-focus: var(--qb-orange);
+    --background-modifier-form-field: #fffaf0;
+
+    /* Chrome */
+    --ribbon-background: var(--qb-petrol);
+    --ribbon-background-collapsed: var(--qb-petrol);
+    --titlebar-background: #e3d6b3;
+    --titlebar-background-focused: #ebe0c2;
+    --tab-container-background: #e6dab9;
+    --tab-background-active: var(--qb-cream-bright);
+    --divider-color: rgba(17, 23, 32, 0.14);
+
+    /* Text */
+    --text-normal: var(--qb-ink);
+    --text-muted: #425463;
+    --text-faint: #758694;
+    --text-on-accent: var(--qb-cream-bright);
+    --text-accent: var(--qb-petrol);
+    --text-accent-hover: var(--qb-orange);
+    --text-selection: rgba(82, 183, 209, 0.32);
+    --text-highlight-bg: rgba(242, 140, 24, 0.28);
+
+    /* Interactive */
+    --interactive-normal: #fffaf0;
+    --interactive-hover: #f3e8cb;
+    --interactive-accent: var(--qb-orange);
+    --interactive-accent-hover: var(--qb-orange-deep);
+
+    /* Headings */
+    --h1-color: var(--qb-orange-deep);
+    --h2-color: var(--qb-petrol);
+    --h3-color: var(--qb-ink-deep);
+    --h4-color: var(--qb-cyan-deep);
+    --h5-color: #b85d08;
+    --h6-color: #425463;
+
+    /* Bold / Italic */
+    --bold-color: var(--qb-ink-deep);
+    --italic-color: var(--qb-petrol);
+
+    /* Links */
+    --link-color: var(--qb-petrol);
+    --link-color-hover: var(--qb-orange);
+    --link-external-color: var(--qb-orange-deep);
+    --link-external-color-hover: var(--qb-petrol-light);
+    --link-unresolved-color: #828e96;
+
+    /* Tags */
+    --tag-color: var(--qb-cream-bright);
+    --tag-background: var(--qb-petrol);
+    --tag-background-hover: var(--qb-orange);
+
+    /* Code & Blockquotes */
+    --code-background: #efe3c4;
+    --code-normal: var(--qb-ink-deep);
+    --blockquote-border-color: var(--qb-orange);
+    --blockquote-background-color: rgba(20, 82, 112, 0.06);
+
+    /* Navigation */
+    --nav-item-color: var(--qb-ink);
+    --nav-item-color-hover: var(--qb-petrol);
+    --nav-item-color-active: var(--qb-cream-bright);
+    --nav-item-background-hover: rgba(20, 82, 112, 0.1);
+    --nav-item-background-active: var(--qb-petrol);
+
+    /* Graph & Spectrum */
+    --color-red: #e05313;
+    --color-orange: #f26419;
+    --color-yellow: #d69318;
+    --color-green: #378ca3;
+    --color-cyan: #52b7d1;
+    --color-blue: #145270;
+    --color-purple: #1c6d94;
+    --color-pink: #c4470c;
+
+    --callout-default: 20, 82, 112;
+    --callout-info: 55, 140, 163;
+    --callout-tip: 242, 140, 24;
+    --callout-warning: 242, 100, 25;
+    --callout-error: 196, 71, 12;
+    --callout-success: 20, 82, 112;
+    --callout-quote: 17, 23, 32;
+}
+
+/* ==========================================================================
+ *  SIGNATURE VISUAL MOTIFS (3D Cylinder Highlight + 4-Stripe Accent)
+ *  ========================================================================== */
+
+/* 4-Stripe Top Bar on the Active Workspace Tab */
+.workspace-tab-header.is-active {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-m) var(--radius-m) 0 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.workspace-tab-header.is-active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--qb-quad-stripe);
+}
+
+/* Light Mode Petrol Ribbon Icons */
+.theme-light .workspace-ribbon .clickable-icon {
+    color: rgba(250, 243, 224, 0.8);
+}
+.theme-light .workspace-ribbon .clickable-icon:hover {
+    color: var(--qb-cream-bright);
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Cylindrical Pill-Shaped Buttons & Active Nav Items */
+button.mod-cta,
+.nav-file-title.is-active,
+.nav-folder-title.is-active {
+    background-image: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.16) 0%,
+                                      rgba(255, 255, 255, 0) 48%,
+                                      rgba(0, 0, 0, 0.2) 100%
+    );
+    box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 6px rgba(0, 0, 0, 0.22);
+    border-radius: var(--radius-m);
+    font-weight: 600;
+}
+
+/* Status Bar with subtle 3D shading */
+.status-bar {
+    background-color: var(--qb-petrol-deep);
+    color: var(--qb-cream);
+    border-top: 1px solid rgba(82, 183, 209, 0.25);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ==========================================================================
+ *  TYPOGRAPHY & EDITOR ELEMENTS
+ *  ========================================================================== */
+
+/* Bold geometric H1 underline using the 4-stripe gradient */
+.markdown-rendered h1,
+.HyperMD-header-1 {
+    letter-spacing: -0.02em;
+}
+
+.markdown-rendered h1 {
+    padding-bottom: 0.3em;
+    border-bottom: 3px solid transparent;
+    border-image: var(--qb-quad-stripe) 1;
+}
+
+.markdown-rendered h2 {
+    letter-spacing: -0.015em;
+    padding-bottom: 0.2em;
+    border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* Horizontal Rules styled as the 4-band bar */
+.markdown-rendered hr {
+    height: 4px;
+    border: none;
+    border-radius: 999px;
+    background: var(--qb-quad-stripe);
+    opacity: 0.85;
+    margin: 2em 0;
+}
+
+/* Pill-styled Tags */
+a.tag,
+.cm-hashtag {
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.85em;
+    padding: 2px 10px;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Tactile Circular Checkboxes (Inspired by the 04 circle icon) */
+input[type="checkbox"].task-list-item-checkbox {
+    border-radius: 50%;
+    border: 2px solid var(--qb-cyan);
+    transition: all 0.15s ease;
+}
+
+input[type="checkbox"].task-list-item-checkbox:checked {
+    background-color: var(--qb-orange);
+    border-color: var(--qb-orange);
+    box-shadow: 0 0 0 2px rgba(242, 100, 25, 0.22);
+}
+
+/* Cylindrical Callouts */
+.callout {
+    border-radius: var(--radius-l);
+    border: 1px solid rgba(var(--callout-color), 0.28);
+    border-left: 5px solid rgb(var(--callout-color));
+    box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.callout-title {
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+/* Blockquotes */
+.markdown-rendered blockquote {
+    border-left-width: 4px;
+    border-radius: 0 var(--radius-m) var(--radius-m) 0;
+    padding: 0.7em 1.1em;
+}
+
+/* Code Blocks */
+.markdown-rendered pre {
+    border-radius: var(--radius-m);
+    border: 1px solid var(--background-modifier-border);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.16);
+}
+
+/* Tables with Infographic Header Styling */
+.markdown-rendered th {
+    background-color: var(--qb-petrol);
+    color: var(--qb-cream-bright);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.theme-dark .markdown-rendered tr:nth-child(even) td {
+    background-color: rgba(20, 82, 112, 0.14);
+}
+
+.theme-light .markdown-rendered tr:nth-child(even) td {
+    background-color: rgba(20, 82, 112, 0.05);
+}

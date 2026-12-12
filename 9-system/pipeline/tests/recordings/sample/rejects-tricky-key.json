@@ -1,0 +1,6 @@
+{
+  "status": 401,
+  "body": {
+    "error": "Invalid API key sk-\"quoted\"\\key-41d8 for this endpoint"
+  }
+}

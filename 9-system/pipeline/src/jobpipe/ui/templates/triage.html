@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="/static/triage.css">{% endblock %}
+{% block content %}
+{% include "triage_tiles.html" %}
+<div class="triage-drafts" id="triage-drafts">
+  <button class="button amber" hx-post="/triage/drafts" hx-target="#triage-drafts-notice" hx-swap="innerHTML"
+          hx-confirm="Apply the Labels and write the Drafts that wait now, without a full run?">Prepare Drafts now</button>
+  <span id="triage-drafts-notice" class="muted small" role="status">Applies your Labels and writes the Drafts that wait, without a full run.</span>
+</div>
+<div class="triage-grid">
+  <section class="card triage-table">
+    {% if rows %}
+    <table class="data" id="triage-rows">
+      <thead>
+        <tr>
+          <th>Job title</th><th>Company</th><th>Town</th><th>Type</th><th>Fit</th>
+          <th>Est. net / month</th><th>Why in Triage</th><th>Profile</th><th>Label</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in rows %}{% include "triage_row.html" %}{% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted empty">Nothing waits in Triage{% if page.profile %} under {{ page.profile }}{% endif %}. The next run may bring new Postings.</p>
+    {% endif %}
+  </section>
+  <aside class="card triage-panel" id="triage-panel" aria-live="polite">
+    {% include "triage_panel.html" %}
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  // Mark the row whose panel is shown.
+  document.body.addEventListener("htmx:afterRequest", function (event) {
+    var row = event.detail.elt;
+    if (!row.matches || !row.matches("tr[data-posting]") || !event.detail.successful) return;
+    document.querySelectorAll("tr.selected").forEach(function (other) { other.classList.remove("selected"); });
+    row.classList.add("selected");
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,9 @@
+# Written from jobpipe.layout.PRIVATE by jobpipe/harness/gemini.py: Gemini CLI
+# does not read these, and leaves them out of glob, grep and folder lists.
+**/.env
+**/2-profile/identity.md
+**/2-profiles/identity.md
+**/2-profiles/*/cv/source/**
+**/2-profiles/*/cv/*.pdf
+**/4-outbox/**
+**/2-profiles/.uploads/**

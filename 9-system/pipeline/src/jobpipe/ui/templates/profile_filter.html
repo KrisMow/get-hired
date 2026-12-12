@@ -1,0 +1,10 @@
+      <form class="profile-filter" id="profile-filter-form"{% if oob %} hx-swap-oob="true"{% endif %} method="get" action="{{ page.path }}">
+        <label for="profile-filter">Profile</label>
+        <select id="profile-filter" name="profile" onchange="this.form.submit()">
+          <option value="">All</option>
+          {% for profile in page.profiles %}
+          <option value="{{ profile.slug }}"{% if profile.slug == page.profile %} selected{% endif %}>{{ profile.slug }}{% if not profile.enabled %} (paused){% endif %}</option>
+          {% endfor %}
+        </select>
+        <noscript><button type="submit">Show</button></noscript>
+      </form>

@@ -1,0 +1,28 @@
+{
+ "attempts": [
+  {
+   "steps": [
+    {
+     "tool": "Bash",
+     "input": {
+      "command": "python -m jobpipe.tools.triage_sweep",
+      "description": "Sweep Triage, try {n}"
+     },
+     "result": {
+      "ok": true,
+      "data": {},
+      "checks": [
+       "x"
+      ],
+      "cost_eur": 0
+     },
+     "repeat": 5,
+     "sleep": 0.05
+    }
+   ],
+   "summary": {
+    "escalations": []
+   }
+  }
+ ]
+}

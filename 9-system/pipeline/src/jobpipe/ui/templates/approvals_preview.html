@@ -1,0 +1,69 @@
+{% from "approvals_parts.html" import doc_icon, warn_icon, tick_icon %}
+<section class="card draft-preview" id="draft-preview" aria-labelledby="preview-title">
+  <h2 id="preview-title" class="accent">{{ doc_icon() }} Draft Preview</h2>
+  {% if preview %}
+  {% set item = preview.item %}
+  {% set badge = item.badge %}
+  <div class="preview-head"><b>{{ item.job }}</b>{% if item.company %} - {{ item.company }}{% endif %} <span class="slug">· {{ item.profile or "no Profile" }}</span>
+    <span class="badge {{ badge[1] }}">{{ badge[0] }}</span>{% if item.status == "approved" %} <span class="badge green">approved</span>{% endif %}
+  </div>
+  {% if item.url %}<p class="posting-link"><a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">See the original ad</a> <span class="muted small">(opens in a new tab, to compare it with the Draft)</span></p>{% endif %}
+  {% if result %}
+  <div class="notice {{ 'ok' if result.ok else 'error' }} preview-result" role="status">{{ result.text }}{% if result.hint %}<br><span class="hint">{{ result.hint }}</span>{% endif %}</div>
+  {% endif %}
+
+  {% if preview.problem %}
+  <div class="notice warn preview-problem">The Draft cannot be shown: {{ preview.problem }}. Edit the note in Obsidian.</div>
+  {% else %}
+  <div class="draft-copy">
+    {% if preview.subject %}<p class="draft-subject"><span class="muted">Subject:</span> {{ preview.subject }}</p>{% endif %}
+    <div class="draft-text">{{ preview.text }}</div>
+  </div>
+  {% endif %}
+
+  {% if preview.checks or preview.jev_note %}
+  <div class="qa-checklist">
+    <h3>{{ tick_icon(22, round=false) }} QA Checklist{% if preview.attempt %} <span class="muted small">Attempt {{ preview.attempt }} of {{ preview.max_attempts }}</span>{% endif %}</h3>
+    <ul class="checks">
+      {% for check in preview.checks %}
+      <li class="check {{ check.answer | lower }}"><span class="tick" aria-hidden="true"></span><span class="check-name">{{ check.name }}:</span> <b class="answer">{{ check.answer }}</b>
+        {% if check.detail %}<ul class="check-detail">{% for line in check.detail %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% if preview.jev_note %}<p class="muted small">Jev did not check it: {{ preview.jev_note }}</p>{% endif %}
+    {% if preview.unsure %}<p class="qa-note">Jev was unsure about: {{ preview.unsure | join(", ") }}. Read it closely.</p>{% endif %}
+    {% if item.flagged and item.attempts > 1 %}<p class="qa-note">QA flagged it after {{ item.attempts - 1 }} rewrite{{ "s" if item.attempts > 2 }}: decide for yourself.</p>{% endif %}
+    {% if preview.hints %}<ul class="qa-hints">{% for hint in preview.hints %}<li>{{ hint }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+  {% endif %}
+
+  {% if preview.overlaps %}
+  <div class="employer-warning" role="note">
+    {{ warn_icon() }}
+    <div><b>You already have an open Application with this employer</b>
+      <span class="warning-detail">Same SIREN {{ preview.siren }} and a similar title:
+        {% for other in preview.overlaps %}<a href="{{ page.obsidian(other.note) }}">{{ other.job }}</a> ({{ other.profile }}){{ ", " if not loop.last }}{% endfor %}.
+        Check that no Cabinet has already put you forward for this job.</span></div>
+  </div>
+  {% endif %}
+
+  {% if preview.cv_fallback %}<div class="notice warn cv-fallback">CV fallback: {{ preview.cv_fallback }}</div>{% endif %}
+  {% if item.rejection %}<div class="notice warn">Rejected as a {{ item.rejection }}. Prepare Send packs now, or the next run, acts on it.</div>{% endif %}
+  {% if preview.send_pack %}<p class="pack-link">Send pack: <a href="{{ page.obsidian(preview.send_pack) }}">{{ preview.send_pack }}</a> <span class="muted small">(private: it opens in Obsidian only)</span></p>{% endif %}
+
+  <div class="preview-actions">
+    {% for action, text in preview.actions %}
+    <form hx-post="{{ page.href('/approvals/' ~ item.pid ~ '/decide') }}" hx-target="#draft-preview" hx-swap="outerHTML"
+          {% if action not in ("approve", "undo-reject") %}hx-confirm="{{ text }}: {{ item.job }}?"{% endif %}>
+      <input type="hidden" name="action" value="{{ action }}"><button class="button{{ ' outline' if action not in ('approve', 'undo-reject') }}" type="submit">{{ text }}</button>
+    </form>
+    {% if loop.first %}<a class="button edit" href="{{ page.obsidian(item.note) }}">Edit in Obsidian</a>{% endif %}
+    {% else %}
+    <a class="button edit" href="{{ page.obsidian(item.note) }}">Edit in Obsidian</a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="muted">Pick a Draft to read it before you approve it.</p>
+  {% endif %}
+</section><!-- /preview -->

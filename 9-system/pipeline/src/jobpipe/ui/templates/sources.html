@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block head %}
+<link rel="stylesheet" href="/static/sources.css">
+<script src="/static/echarts.min.js" defer></script>
+{% endblock %}
+{% block content %}
+<div id="sources-notice" class="sources-notice" role="status">
+  {% if saved %}
+  <span class="saved"><span class="saved-mark" aria-hidden="true">✓</span>Saved to {{ sources_note }}: {{ saved.label }} is {{ "on" if saved.enabled else "off" }}.</span>
+  {% endif %}
+</div>
+
+<script type="application/json" id="sources-data">{{ figures | tojson }}</script>
+{% set boards = cards | rejectattr("kind", "equalto", "Alert email") | list %}
+{% set alerts = cards | selectattr("kind", "equalto", "Alert email") | list %}
+{% for title, group in (("Job boards", boards), ("Email alerts", alerts)) if group %}
+<h2 class="source-group">{{ title }}</h2>
+<div class="source-grid">
+  {% for card in group %}
+  {% include "sources_card.html" %}
+  {% endfor %}
+</div>
+{% endfor %}
+{% if not cards %}<p class="muted">No Source in <a href="{{ page.obsidian(sources_note) }}">{{ sources_note }}</a>.</p>{% endif %}
+
+<section class="card source-health" id="source-health" aria-labelledby="health-title">
+  <span class="health-mark{{ ' alert' if health.alerts else '' }}" aria-hidden="true">{{ "!" if health.alerts else "✓" }}</span>
+  <h2 id="health-title">Source health</h2>
+  <div class="health-body">
+    {% if not health.run %}
+    <p class="muted">No run yet.</p>
+    {% elif health.alerts %}
+    <ul class="health-alerts">
+      {% for alert in health.alerts %}
+      <li><span class="badge {{ 'amber' if alert.code == 'E104' else 'red' }}">{{ alert.code }}</span> {{ alert.detail }}</li>
+      {% endfor %}
+    </ul>
+    <p class="muted small">From the run of {{ health.run.ended | local_time }}.</p>
+    {% else %}
+    <p>No alerts <span class="muted">in the run of {{ health.run.ended | local_time }}</span></p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="card wanted-sources" id="wanted-sources" aria-labelledby="wanted-title">
+  <h2 class="accent" id="wanted-title">{{ icon("arrow") }} Wanted by Profiles, no reader yet</h2>
+  {% if wanted %}
+  <ul class="wanted-list">
+    {% for item in wanted %}
+    <li class="wanted" title="{{ item.profiles }} {{ 'Profile wants' if item.profiles == 1 else 'Profiles want' }} it">
+      <span class="wanted-name">{{ item.name }}</span>
+      <span class="wanted-count">{{ item.profiles }} {{ "Profile" if item.profiles == 1 else "Profiles" }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">No Profile lists a platform that has no reader yet.</p>
+  {% endif %}
+  <p class="muted small">From each Profile's wanted-sources.md.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+// Each Source's Postings per day: a small line, from #sources-data (screens/sources.py).
+document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+  const source = document.getElementById("sources-data");
+  if (!source || !window.echarts) return;
+  const figures = JSON.parse(source.textContent);
+  const css = getComputedStyle(document.documentElement);
+  const token = (name, fallback) => css.getPropertyValue(name).trim() || fallback;
+  const CYAN = token("--cyan", "#5ed6e0"), MUTED = token("--muted", "#9db4b9");
+  const TEXT = token("--text", "#f1f5f4"), RAISED = token("--panel-raised", "#153a46");
+  const GRID = "rgba(157, 180, 185, 0.16)";
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const label = (iso) => { const [, m, d] = iso.split("-").map(Number); return `${d} ${months[m - 1]}`; };
+  const charts = [];
+  document.querySelectorAll(".source-chart").forEach((element) => {
+    const counts = figures.counts[element.dataset.source] || [];
+    const chart = echarts.init(element, null, { renderer: "svg" });
+    chart.setOption({
+      animationDuration: 300,
+      grid: { left: 4, right: 10, top: 10, bottom: 4, containLabel: true },
+      tooltip: { trigger: "axis", backgroundColor: RAISED, borderColor: GRID,
+                 textStyle: { color: TEXT },
+                 formatter: (points) => `${label(points[0].name)}: <b>${points[0].value}</b> new` },
+      xAxis: { type: "category", data: figures.days, boundaryGap: false,
+               axisLine: { lineStyle: { color: GRID } }, axisTick: { show: false },
+               axisLabel: { color: MUTED, formatter: label, interval: 9 } },
+      yAxis: { type: "value", minInterval: 1, splitNumber: 3,
+               axisLabel: { color: MUTED }, splitLine: { lineStyle: { color: GRID } } },
+      series: [{ type: "line", data: counts, symbolSize: 5,
+                 lineStyle: { color: CYAN, width: 2 }, itemStyle: { color: CYAN },
+                 areaStyle: { color: "rgba(94, 214, 224, 0.12)" } }],
+    });
+    charts.push(chart);
+  });
+  window.addEventListener("resize", () => charts.forEach((chart) => chart.resize()));
+});
+</script>
+{% endblock %}

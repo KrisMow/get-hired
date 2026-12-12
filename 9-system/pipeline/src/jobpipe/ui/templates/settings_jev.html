@@ -1,0 +1,10 @@
+{% from "icons.html" import icon %}{% from "switch.html" import switch %}
+<section class="card settings-card" id="settings-jev" aria-labelledby="jev-title">
+  <h2 class="accent" id="jev-title">{{ icon("check") }} Jev</h2>
+  <div class="setting-row">
+    <div class="setting-label">Jev scores the Postings<small>Off: no Posting is scored, so all go to Triage. Draft checks stop too.</small></div>
+    {{ switch(jev_enabled, "jev.enabled", "/settings/set", {"note": jev_note, "key": "jev.enabled", "card": "jev"},
+              "#settings-jev", "Jev scores the Postings") }}
+  </div>
+  <p class="muted small">Settings note: <a href="{{ page.obsidian(jev_note) }}">{{ jev_note }}</a></p>
+</section>

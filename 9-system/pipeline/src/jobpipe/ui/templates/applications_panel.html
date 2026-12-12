@@ -1,0 +1,64 @@
+{% from "icons.html" import icon %}
+<section class="card apps-panel" id="app-panel" aria-labelledby="panel-title">
+  <h2 id="panel-title" class="accent">{{ icon("clock", 24) }} Application timeline</h2>
+  {% if panel %}
+  {% set r = panel.row %}
+  <div class="panel-head"><b>{{ r.job }}</b>{% if r.company %} - {{ r.company }}{% endif %} <span class="slug">· {{ r.profile }}</span></div>
+  {% if result %}
+  <div class="notice {{ 'ok' if result.ok else 'error' }} panel-result" role="status">{{ result.text }}{% if result.hint %}<br><span class="hint">{{ result.hint }}</span>{% endif %}</div>
+  {% endif %}
+  <ol class="timeline">
+    {% for stage in panel.stages %}
+    <li class="stage {{ 'done' if stage.done else 'todo' }}">
+      <span class="mark"></span>
+      <div><b>{{ stage.name }}</b>{% if stage.at %}<span class="when">{{ stage.at | local_time }}</span>{% endif %}{% if stage.note %}<span class="when">{{ stage.note }}</span>{% endif %}</div>
+    </li>
+    {% endfor %}
+  </ol>
+
+  {% if panel.actions %}
+  <div class="panel-actions">
+    {% for action, text in panel.actions %}
+    <form hx-post="{{ page.href('/applications/' ~ r.pid ~ '/decide') }}" hx-target="#app-panel" hx-swap="outerHTML"{% if action == "close" %} class="close-form"{% endif %}>
+      <input type="hidden" name="action" value="{{ action }}">
+      {% if action == "close" %}
+      <select name="outcome" aria-label="Outcome" required>
+        <option value="">Outcome…</option>
+        {% for outcome in outcomes %}<option value="{{ outcome }}">{{ outcome | replace("_", " ") }}</option>{% endfor %}
+      </select>
+      <button class="button danger" type="submit">{{ text }}</button>
+      {% else %}
+      <button class="button{{ ' secondary' if action == 'in-discussion' }}" type="submit">{{ text }}</button>
+      {% endif %}
+    </form>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if panel.message or panel.cv_file or panel.cv_fallback or panel.warning or panel.rejection_reason %}
+  <dl class="panel-files">
+    {% if panel.message %}<dt>Message to send</dt><dd><a href="{{ page.obsidian(panel.message) }}">{{ panel.message.rsplit("/", 1)[-1] }}</a> <span class="muted">in {{ panel.message.rsplit("/", 1)[0] }}</span></dd>{% endif %}
+    {% if panel.cv_file %}<dt>CV to attach</dt><dd><a href="{{ page.obsidian(panel.cv_file) }}">{{ panel.cv_file.rsplit("/", 1)[-1] }}</a></dd>{% endif %}
+    {% if panel.cv_fallback %}<dt>CV fallback</dt><dd>{{ panel.cv_fallback }}</dd>{% endif %}
+    {% if panel.warning %}<dt>Warning</dt><dd>{{ panel.warning }}</dd>{% endif %}
+    {% if panel.rejection_reason %}<dt>Rejected</dt><dd>{{ panel.rejection_reason | replace("_", " ") }}, acted on at the next run</dd>{% endif %}
+  </dl>
+  {% if panel.message or panel.cv_file %}<p class="muted small">These files are private: they open in Obsidian only.</p>{% endif %}
+  {% endif %}
+
+  <a class="button secondary open-obsidian" href="{{ page.obsidian(r.note) }}">{{ icon("external", 18) }}<span>Open in Obsidian</span></a>
+
+  {% if panel.events %}
+  <details class="events">
+    <summary>All events ({{ panel.events | length }})</summary>
+    <ol>
+      {% for event in panel.events %}
+      <li class="event"><time datetime="{{ event.raw_ts }}">{{ (event.at | local_time) if event.at else event.raw_ts }}</time> <b>{{ event.kind }}</b> {{ event.detail }}</li>
+      {% endfor %}
+    </ol>
+  </details>
+  {% endif %}
+  {% else %}
+  <p class="muted">Pick an Application to see its timeline.</p>
+  {% endif %}
+</section><!-- /panel -->

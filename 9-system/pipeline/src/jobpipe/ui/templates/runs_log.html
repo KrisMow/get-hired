@@ -1,0 +1,25 @@
+{# The live log of the selected job: included in runs.html, served alone by /runs/log (polled). #}
+<section class="card live-log" id="live-log" aria-labelledby="log-title"
+         hx-get="{{ page.href('/runs/log', job=selected.job.key if selected else None) }}"
+         hx-trigger="{{ log_poll }}" hx-swap="outerHTML">
+  {% if selected %}
+  <h2 id="log-title" class="runs-title log-title">
+    {% if selected.running %}<span class="spinner" aria-hidden="true"></span>Running - {{ selected.job.title }}{% if selected.pid %} - PID {{ selected.pid }}{% endif %} - {{ selected.seconds | runs_duration }} elapsed
+    {% else %}{{ selected.job.title }}{% if selected.ended %} - ended {{ selected.ended | local_time }}{% endif %}{% endif %}
+  </h2>
+  {% if lines %}
+  <pre class="log" aria-live="polite">{% for moment, level, text in lines %}<span class="log-line {{ level | lower }}"><span class="log-time">{{ moment }}</span><span class="log-level">{{ level }}</span><span class="log-text">{{ text }}</span></span>{% endfor %}</pre>
+  <script>(function () { var log = document.querySelector("#live-log .log"); if (log) log.scrollTop = log.scrollHeight; })();</script>
+  {% elif selected.outside and selected.running %}
+  <p class="muted">This run was started outside the UI (the schedule or a terminal). Its progress goes to the schedule's log or that terminal, not here.</p>
+  {% elif selected.log %}
+  <p class="muted">The log is empty so far.</p>
+  {% else %}
+  <p class="muted">No log yet: start the job here to follow it live.</p>
+  {% endif %}
+  {% if selected.log %}<p class="log-file muted small">{{ selected.log }}</p>{% endif %}
+  {% else %}
+  <h2 id="log-title" class="runs-title">Live log</h2>
+  <p class="muted">No job to show.</p>
+  {% endif %}
+</section>

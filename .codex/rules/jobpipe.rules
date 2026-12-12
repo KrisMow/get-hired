@@ -1,0 +1,6 @@
+# Written by jobpipe/harness/codex.py from AGENT_COMMANDS: the pipeline commands
+# the run's agents may run outside the sandbox (they write notes and call the
+# network). Every other command runs sandboxed: read-only, no network.
+prefix_rule(pattern = ["jobpipe-add-sightings"], decision = "allow")
+prefix_rule(pattern = ["jobpipe-draft-brief"], decision = "allow")
+prefix_rule(pattern = ["jobpipe-write-draft"], decision = "allow")

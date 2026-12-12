@@ -1,0 +1,7 @@
+{# The header's status line. A fragment that changes a setting sends it again with
+   oob=True, so htmx swaps it in place (hx-swap-oob). #}
+<div class="status-line"{% if oob %} hx-swap-oob="outerHTML:.status-line"{% endif %}>
+  {% if page.status.kill_switch %}<span class="status kill"><span class="dot red"></span>Kill switch ON</span>{% endif %}
+  {% if page.status.dry_run %}<span class="status"><span class="dot amber"></span>Dry run</span>{% else %}<span class="status"><span class="dot live"></span>Live</span>{% endif %}
+  {% if page.status.problems %}<span class="status problem"><span class="dot amber"></span>Settings problem</span>{% endif %}
+</div>

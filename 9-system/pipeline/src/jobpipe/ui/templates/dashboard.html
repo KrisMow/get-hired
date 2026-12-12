@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block title %}Get Hired - Job Pipeline Autopilot{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="/static/dashboard-charts.css">
+<script src="/static/echarts.min.js" defer></script>
+<script src="/static/dashboard-charts.js" defer></script>
+{% endblock %}
+{% block content %}
+{% set t = tiles %}
+<div class="dash-grid">
+  <section class="card kpi" aria-labelledby="kpi-title">
+    <div class="kpi-main">
+      <h2 id="kpi-title">Good applications sent</h2>
+      <div class="big-number" data-testid="sent">{{ t.sent }}</div>
+    </div>
+    <div class="kpi-ring">
+      {% set circumference = 326.73 %}
+      <svg class="goal-ring" viewBox="0 0 140 140" role="img" aria-label="{{ t.sent }} of a goal of {{ t.goal }}">
+        <circle cx="70" cy="70" r="52" class="ring-track"/>
+        <circle cx="70" cy="70" r="52" class="ring-fill" stroke-dasharray="{{ '%.2f' % (t.goal_share * circumference) }} {{ circumference }}" transform="rotate(-90 70 70)"/>
+        <text x="70" y="54" class="ring-label">goal</text>
+        <text x="70" y="100" class="ring-value" data-testid="goal">{{ t.goal }}</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="card today" aria-labelledby="today-title">
+    <h2 id="today-title" class="today-title">Today</h2>
+    <div class="today-item">
+      <p><b data-testid="to-approve">{{ t.to_approve }}</b> {{ "Draft" if t.to_approve == 1 else "Drafts" }} to approve</p>
+      <a class="button" href="{{ page.href('/approvals') }}">{{ icon("play", 18) }}<span>Review Drafts</span>{{ icon("arrow", 18) }}</a>
+    </div>
+    <div class="today-item">
+      <p><b data-testid="to-label">{{ t.to_label }}</b> {{ "Posting" if t.to_label == 1 else "Postings" }} to label</p>
+      <a class="button" href="{{ page.href('/triage') }}">{{ icon("tag", 18) }}<span>Open Triage</span>{{ icon("arrow", 18) }}</a>
+    </div>
+    <div class="today-item">
+      <p><b data-testid="follow-ups">{{ t.follow_ups }}</b> {{ "Follow-up" if t.follow_ups == 1 else "Follow-ups" }} waiting</p>
+      <a class="button" href="{{ page.href('/applications') }}">{{ icon("mail", 18) }}<span>View Follow-ups</span>{{ icon("arrow", 18) }}</a>
+    </div>
+  </section>
+
+  {% set c = charts %}
+  <div id="dashboard-charts" class="dash-charts">
+    <script type="application/json" id="chart-data">{{ c | tojson }}</script>
+    <section class="card chart-card per-day" aria-labelledby="per-day-title">
+      <h2 id="per-day-title" class="accent">Postings per day</h2>
+      {% if c.per_day.total %}
+      <div class="chart" id="chart-per-day" role="img" aria-label="{{ c.per_day.total }} new Postings in the last 30 days, by Source"></div>
+      {% else %}
+      <p class="chart-empty">No Postings in the last 30 days yet.</p>
+      {% endif %}
+    </section>
+    <section class="card chart-card routing" aria-labelledby="routing-title">
+      <h2 id="routing-title" class="accent">Routing outcome</h2>
+      {% if c.routing.total %}
+      <div class="chart" id="chart-routing" role="img" aria-label="{% for s in c.routing.slices %}{{ s.label }} {{ s.count }}{{ ', ' if not loop.last }}{% endfor %}"></div>
+      {% else %}
+      <p class="chart-empty">No Posting has a route yet.</p>
+      {% endif %}
+    </section>
+    <section class="card chart-card funnel" aria-labelledby="funnel-title">
+      <h2 id="funnel-title" class="accent">{% for step in c.funnel.steps %}{{ step.label }}{{ " → " if not loop.last }}{% endfor %}</h2>
+      {% if c.funnel.steps[0].count %}
+      <div class="chart" id="chart-funnel" role="img" aria-label="{% for step in c.funnel.steps %}{{ step.label }} {{ step.count }}{{ ', ' if not loop.last }}{% endfor %}"></div>
+      {% else %}
+      <p class="chart-empty">No Posting sighted yet.</p>
+      {% endif %}
+    </section>
+    <section class="card chart-card cost" aria-labelledby="cost-title">
+      <h2 id="cost-title" class="accent">Agent cost per run (EUR)</h2>
+      {% if c.cost.runs %}
+      <div class="chart" id="chart-cost" role="img" aria-label="The cost of the last {{ c.cost.runs | length }} runs"></div>
+      {% else %}
+      <p class="chart-empty">No run has finished yet.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="card strip last-run" data-testid="last-run">
+    {% set run = t.last_run %}
+    {% if run %}
+    <span class="dot big {{ 'live' if run.ok else 'red' }}"></span>
+    <span>Last run {{ run.ended | local_time }}{% if run.dry_run %} - dry run{% elif run.dry_run is false %} - live{% endif %} -
+      {% if run.ok %}<b class="ok">OK</b>{% else %}<b class="failed">failed {{ run.code or "" }}</b>{% endif %}</span>
+    {% else %}
+    <span class="dot big off"></span><span>No run yet</span>
+    {% endif %}
+    <span class="pill next-run" data-testid="next-run">{{ icon("clock", 18) }}
+      {% if t.next_run %}Next run {{ t.next_run | local_time("time") }}, in {{ t.next_run_in }}{% else %}No schedule time set{% endif %}</span>
+  </section>
+</div>
+{% endblock %}

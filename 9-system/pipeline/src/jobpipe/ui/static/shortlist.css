@@ -1,0 +1,6 @@
+/* The Shortlist screen: the Triage table and panel (triage.css), plus these. */
+
+.shortlist-intro { margin: 0 0 var(--gap); }
+.shortlist-table td.number { font-variant-numeric: tabular-nums; }
+.shortlist-table td.when { white-space: nowrap; color: var(--muted); }
+.shortlist-table td a .badge { cursor: pointer; }

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% from "switch.html" import switch %}
+{% block head %}<link rel="stylesheet" href="/static/runs.css">{% endblock %}
+{% block content %}
+<div class="runs-toolbar" id="kill-switch">
+  <span class="dry-run-toggle"><span>Dry run</span>{{ switch(page.status.dry_run, "dry_run", "/runs/dry-run", {}, "#kill-switch-notice", "Dry run", swap="innerHTML") }}</span>
+  {% if page.status.kill_switch %}
+  <span class="kill-note">The kill switch is on: no run starts, and a running one was stopped.</span>
+  <button class="button secondary" hx-post="/runs/release" hx-target="#kill-switch-notice"
+          hx-confirm="Turn the kill switch off? Runs can start again.">Release the kill switch</button>
+  {% else %}
+  <button class="button danger kill-button" hx-post="/runs/kill" hx-target="#kill-switch-notice"
+          hx-confirm="Turn the kill switch on? It stops a running run at once and no run starts until you release it."><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="7" x2="12" y2="13"/><circle cx="12" cy="16.5" r="0.5"/></svg><span>Kill switch</span></button>
+  {% endif %}
+  <div id="kill-switch-notice"></div>
+</div>
+
+<div class="runs-grid">
+  {% include "runs_jobs.html" %}
+  {% include "runs_log.html" %}
+
+  <div class="runs-side">
+    {% include "runs_caps.html" %}
+
+    {% include "runs_health.html" %}
+
+    <section class="card" id="run-history" aria-labelledby="history-title">
+      <h2 id="history-title" class="runs-title">Run history (last {{ history | length if history else 7 }} runs)</h2>
+      {% if history %}
+      <ol class="history">
+        {% for run in history %}
+        <li>
+          <button class="run-dot {{ 'ok' if run.ok else 'failed' }}" title="{{ run.run_id }}"
+                  hx-get="{{ page.href('/runs/summary', run=run.run_id) }}" hx-target="#run-summary"
+                  aria-label="Run of {{ run.ended | local_time }}: {{ 'OK' if run.ok else 'failed' }}"></button>
+          <span class="history-day">{{ run.ended.astimezone().strftime("%a") }}<br>{{ run.ended.astimezone().strftime("%d/%m") }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+      <p class="muted small">Click a run to see its summary.</p>
+      {% else %}
+      <p class="muted">No run yet.</p>
+      {% endif %}
+      <div id="run-summary"></div>
+    </section>
+  </div>
+</div>
+{% endblock %}

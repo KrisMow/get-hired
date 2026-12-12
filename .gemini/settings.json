@@ -1,0 +1,15 @@
+{
+  "context": {
+    "fileFiltering": {
+      "respectGeminiIgnore": true
+    }
+  },
+  "advanced": {
+    "ignoreLocalEnv": true
+  },
+  "tools": {
+    "shell": {
+      "inactivityTimeout": 600
+    }
+  }
+}

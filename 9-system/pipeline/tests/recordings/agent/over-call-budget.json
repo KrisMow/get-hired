@@ -1,0 +1,28 @@
+{
+ "attempts": [
+  {
+   "steps": [
+    {
+     "tool": "Bash",
+     "input": {
+      "command": "python -m jobpipe.tools.fetch_full_text --posting-id p-1 --try {n}"
+     },
+     "tokens": 200,
+     "result": {
+      "ok": true,
+      "data": {},
+      "checks": [
+       "x"
+      ],
+      "cost_eur": 0
+     },
+     "repeat": 30,
+     "sleep": 0.05
+    }
+   ],
+   "summary": {
+    "escalations": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="/static/triage.css"><link rel="stylesheet" href="/static/shortlist.css">{% endblock %}
+{% block content %}
+<div class="tiles triage-tiles" id="shortlist-tiles">
+  <section class="card tile">
+    <h2>Shortlisted directly</h2>
+    <div class="big-number" data-testid="shortlisted">{{ tiles.shortlisted }}</div>
+  </section>
+  <section class="card tile">
+    <h2>Shortlisted this week</h2>
+    <div class="big-number" data-testid="this-week">{{ tiles.this_week }}</div>
+  </section>
+  <section class="card tile">
+    <h2>No Draft to approve yet</h2>
+    <div class="big-number" data-testid="no-draft-yet">{{ tiles.no_draft_yet }}</div>
+  </section>
+</div>
+<p class="muted small shortlist-intro">Postings whose score reached the shortlist line, so they skipped Manual Triage. Reject a bad fit when its Draft reaches Approvals.</p>
+<div class="triage-grid">
+  <section class="card triage-table shortlist-table">
+    {% if rows %}
+    <table class="data" id="shortlist-rows">
+      <thead>
+        <tr>
+          <th>Job title</th><th>Company</th><th>Town</th><th>Type</th><th>Fit</th><th>Priority</th>
+          <th>Est. net / month</th><th>Profile</th><th>Shortlisted</th><th>Application</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in rows %}{% set item = entry.posting %}
+        <tr data-posting="{{ item.pid }}" class="{{ 'selected' if selected and selected.pid == item.pid }}"
+            hx-get="/shortlist/{{ item.pid }}/panel" hx-target="#triage-panel"
+            hx-trigger="click[!event.target.closest('a')]">
+          <td class="title"><a href="{{ page.href('/shortlist', row=item.pid) }}" hx-get="/shortlist/{{ item.pid }}/panel" hx-target="#triage-panel">{{ item.title }}</a></td>
+          <td>{{ item.company }}</td>
+          <td>{{ item.town }}</td>
+          <td><span class="badge {{ item.poster_colour }}">{{ item.poster_type }}</span></td>
+          <td><span class="badge {{ item.fit_colour }} fit">{{ '%.2f' % item.score if item.score is not none else '–' }}</span></td>
+          <td class="number">{{ '%.2f' % item.priority if item.priority is not none else '–' }}</td>
+          <td class="net">{{ item.net }}</td>
+          <td>{{ item.profile or '' }}</td>
+          <td class="when">{{ entry.at | local_time if entry.at else '' }}</td>
+          <td data-testid="application">{% set text, colour = entry.badge %}
+            {% if entry.application is none %}<span class="badge {{ colour }}">{{ text }}</span>
+            {% else %}<a href="{{ page.href(entry.acted_on, row=item.pid) }}"><span class="badge {{ colour }}">{{ text }}</span></a>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="muted empty">No Posting was shortlisted directly{% if page.profile %} under {{ page.profile }}{% endif %}. The next run may bring some.</p>
+    {% endif %}
+  </section>
+  <aside class="card triage-panel" id="triage-panel" aria-live="polite">
+    {% include "triage_panel.html" %}
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  // Mark the row whose panel is shown.
+  document.body.addEventListener("htmx:afterRequest", function (event) {
+    var row = event.detail.elt;
+    if (!row.matches || !row.matches("tr[data-posting]") || !event.detail.successful) return;
+    document.querySelectorAll("tr.selected").forEach(function (other) { other.classList.remove("selected"); });
+    row.classList.add("selected");
+  });
+</script>
+{% endblock %}
