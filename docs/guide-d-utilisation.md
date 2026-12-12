@@ -460,3 +460,5 @@ Vous pouvez ajouter des colonnes, des filtres et des vues dans Obsidian comme vo
 `jobpipe-decide` ne fait que régler la propriété, comme la taper dans Obsidian. Il refuse une étape que le guide n'autorise pas depuis l'état actuel de l'offre ou de la candidature. Le prochain passage en tient compte (ou *Préparer les dossiers d'envoi maintenant*, pour les candidatures).
 
 Chaque commande affiche un court résultat. `"ok": true` veut dire que ça a marché. Sinon, le résultat contient un `hint` qui explique quoi corriger.
+
+Pour arrêter ou redémarrer le tableau de bord web, désinstaller le système, ou vider le coffre et recommencer, voir l'[[aide-memoire|Aide-mémoire]].

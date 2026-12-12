@@ -458,3 +458,5 @@ Run from the vault folder. On Windows, use `9-system\pipeline\.venv\Scripts\` in
 `jobpipe-decide` only sets the property, as typing it in Obsidian does. It refuses a step the guide doesn't allow from where the job or application is now. The next run acts on it (or *Prepare Send packs now*, for applications).
 
 Every command prints a short result. `"ok": true` means it worked. Otherwise the result has a `hint` explaining what to fix.
+
+To stop or restart the web dashboard, uninstall the system, or clear the vault and start over, see the [[cheatsheet|Cheatsheet]].

@@ -72,7 +72,8 @@ def normalise(raw: Mapping[str, Any], *, company_required: bool = True,
     InvalidSighting."""
     problems: dict[str, str] = {}
     fields = {name: _clean(raw.get(name)) for name in
-              ("title", "company", "location", "text", "url", "source", "tags")}
+              ("title", "company", "location", "url", "source", "tags")}
+    fields["text"] = _clean_text(raw.get("text"))
     for name in REQUIRED:
         if name == "company" and not company_required:
             continue
@@ -131,6 +132,15 @@ def _clean(value: Any) -> str:
     if value is None:
         return ""
     return re.sub(r"\s+", " ", str(value)).strip()
+
+
+def _clean_text(value: Any) -> str:
+    """Spaces tidied within each line, at most one blank line in a row: the line
+    breaks stay, because the requirement extractor reads the ad's bullets as lines."""
+    if value is None:
+        return ""
+    lines = (" ".join(line.split()) for line in str(value).splitlines())
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
 
 def _is_web_url(url: str) -> bool:
