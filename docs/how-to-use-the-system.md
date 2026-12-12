@@ -68,7 +68,7 @@ The folders are numbered so they're listed in the order you need them:
 | Folder | What's in it |
 |---|---|
 | `1-bases` | The Bases. **This is where you work.** |
-| `2-profiles` | Your identity note, and one folder per Profile (a job-search direction, such as `menuisier`): what you're looking for, how jobs are scored, your CV files. |
+| `2-profiles` | Your identity note, and one folder per Profile (a job-search direction; `<profile>` in the paths below stands for its folder's name): what you're looking for, how jobs are scored, your CV files. |
 | `3-settings` | The settings notes (see [[#Power users - where to tweak things]]). |
 | `4-outbox` | The Send packs, ready to send. |
 | `docs` | This guide and [[start-here|Start here]], in English and French. |
@@ -159,7 +159,7 @@ The oldest is at the top. Each row shows the job, its fit, the company, salary a
 
 When you approve an application, the system prepares a **Send pack** in `4-outbox`: a folder holding **`message.md`**, with where to send it (*Apply at:* the link to the job ad, or *To:* an email address), the subject if any, **which CV to attach**, then the message with your real details filled in.
 
-The CV isn't copied into the Send pack. `message.md` links to your current CV in `2-profiles/menuisier/cv/` (see [[#Your CV versions]]), so there's only ever one copy of each version.
+The CV isn't copied into the Send pack. `message.md` links to your current CV in `2-profiles/<profile>/cv/` (see [[#Your CV versions]]), so there's only ever one copy of each version.
 
 **Go to:** `1-bases` › `job-applications` › **Approved**. *Message to send* opens `message.md`, *CV to attach* shows which CV version it uses, and *Job ad* opens the posting.
 
@@ -246,7 +246,7 @@ Things you can ask:
 - *"Go through Triage with me."*: it suggests `apply`, `maybe` or `no` for each job, with its reason, and sets the Labels you agree to.
 - *"Approve the application for …"*, *"Have it rewritten"*, *"I sent it"*, *"Close it, they said no"*: it records your decision (Steps 3 to 5).
 - *"Prepare the Send packs now"*, *"Fetch HelloWork"*, *"Run the whole thing"*: it runs the run, or any one of its steps.
-- *"Turn test mode off"*, *"Move the run to 8:00"*, *"Pause the menuisier Profile"*: it changes the setting.
+- *"Turn test mode off"*, *"Move the run to 8:00"*, *"Pause the `<profile>` Profile"*: it changes the setting.
 - *"Why didn't the run work?"*: it reads the run summaries and logs, and tells you what went wrong and what to do.
 
 > [!info] What it won't do
@@ -340,7 +340,7 @@ The run refuses an AI that can't keep it away from these files. `agent_privacy: 
 
 5. **Finish each Profile yourself** (only you can see these files):
    - open `2-profiles/identity.md` and check every value: your real name, email, phone, address, links. Every Profile shares it, and only the system's code reads it.
-   - put the CV you will send in the Profile's `cv/` folder, named `cv--<language>--v1--<today's date>.pdf`, for example `2-profiles/menuisier/cv/cv--fr--v1--2026-12-02.pdf`. Every Send pack links to it. **Without it, no Send pack can be made.** See [[#Your CV versions]].
+   - put the CV you will send in the Profile's `cv/` folder, named `cv--<language>--v1--<today's date>.pdf`, for example `2-profiles/<profile>/cv/cv--fr--v1--2026-12-02.pdf`. Every Send pack links to it. **Without it, no Send pack can be made.** See [[#Your CV versions]].
    - read the Profile's `search.md`, `scoring.md` and `cv/cv_facts--<language>.md`, then set `enabled: true` in its `search.md`.
 
 6. **Turn on the job sites** in `3-settings/sources.md` (shared by every Profile). Welcome to the Jungle and APEC are read with a headless browser, a one-time extra install: in `9-system/pipeline`, run `uv sync --locked --extra browser` (and keep `--extra browser` whenever you run `uv sync` again), then `uv run python -m camoufox fetch`. Job alert emails are switched off for now.
@@ -363,7 +363,7 @@ The run refuses an AI that can't keep it away from these files. `agent_privacy: 
 
 ## Your CV versions
 
-Your CV files live in your Profile's `cv/` folder (`2-profiles/menuisier/cv/`), one file per language and version:
+Your CV files live in your Profile's `cv/` folder (`2-profiles/<profile>/cv/`), one file per language and version:
 
 ```
 cv--fr--v1--2026-12-01.pdf
@@ -376,7 +376,7 @@ cv--en--v1--2026-12-02.pdf   ← and this one for English jobs
 - **To update your CV**, add a new file with the next number and today's date. Keep the old ones: each application records which version it was sent with (the *CV to attach* column).
 - New Send packs use the new version straight away. Send packs not sent yet are updated at the next run.
 - A file not named this way (like `cv.pdf` or `cv--v2--2026-12-02.pdf`) is ignored; the run lists it under `cv_errors` with the name it should have.
-- If you also changed the text of your CV, update `2-profiles/menuisier/cv/source/cv--fr.md` (or `cv--en.md`) and run *Redo the anonymous CV* (see [[#Useful commands]]), so the drafts know about it.
+- If you also changed the text of your CV, update `2-profiles/<profile>/cv/source/cv--fr.md` (or `cv--en.md`) and run *Redo the anonymous CV* (see [[#Useful commands]]), so the drafts know about it.
 
 ---
 
@@ -390,8 +390,8 @@ Everything you'd want to change is a note or a text file in the vault. Each sett
 
 | File | What you can tune |
 |---|---|
-| `2-profiles/menuisier/search.md` | `enabled` (pause the Profile: its queries are not sent), target roles and keywords, town, `radius_km`, `remote`, `max_years_required` for the "too senior" check, and `queries`: what the Profile searches on each Source (France Travail: `domaines`, `commune`; HelloWork: `metiers`, `ville`; Meteojob: `what`, `where`; Free-Work: `keywords`, `where`, optional `contracts`; Welcome to the Jungle: `metiers`, `ville`; APEC: `what`, `departement`). A query two Profiles list is sent once, and its jobs are judged by both. |
-| `2-profiles/menuisier/scoring.md` | `weights.must_cov`: how much the share of must-haves your CV facts meet counts in the score, next to `salary.weight`. `thresholds.shortlist`: the bar to write an application automatically. `thresholds.archive`: the bar below which a job is put aside. `gate_thresholds`: how sure Jev must be that a hard rule fails before putting a job aside (`fail`), and that it passes before letting the job through (`pass`); in between, the job goes to Triage. `esn_penalty`. `poster_type_min_probability`: how sure Jev must be before its guess at the Poster type is kept (otherwise it stays `unknown`). `salary`: target and weight. |
+| `2-profiles/<profile>/search.md` | `enabled` (pause the Profile: its queries are not sent), target roles and keywords, town, `radius_km`, `remote`, `max_years_required` for the "too senior" check, and `queries`: what the Profile searches on each Source (France Travail: `domaines`, `commune`; HelloWork: `metiers`, `ville`; Meteojob: `what`, `where`; Free-Work: `keywords`, `where`, optional `contracts`; Welcome to the Jungle: `metiers`, `ville`; APEC: `what`, `departement`). A query two Profiles list is sent once, and its jobs are judged by both. |
+| `2-profiles/<profile>/scoring.md` | `weights.must_cov`: how much the share of must-haves your CV facts meet counts in the score, next to `salary.weight`. `thresholds.shortlist`: the bar to write an application automatically. `thresholds.archive`: the bar below which a job is put aside. `gate_thresholds`: how sure Jev must be that a hard rule fails before putting a job aside (`fail`), and that it passes before letting the job through (`pass`); in between, the job goes to Triage. `esn_penalty`. `poster_type_min_probability`: how sure Jev must be before its guess at the Poster type is kept (otherwise it stays `unknown`). `salary`: target and weight. |
 | `3-settings/jev.md` | Shared by every Profile. `jev.enabled: false` sends everything to Triage. `jev.model`: the pinned Jev version. `same_job_min_probability`: how sure Jev must be that two look-alike jobs are the same one before merging them (and that they differ before keeping them apart; in between they are shown to you). |
 | `3-settings/sources.md` | Each source on/off, shared by every Profile. France Travail `max_offers` (kept offers read per run, over every query) and `card_keep_line` (Jev's P(yes) that keeps a search card, 0.3); each job board's `max_offers` and `max_pages`. Gmail labels and how far back to look for alerts and replies. |
 | `3-settings/run.md` | `dry_run` (test mode) and `schedule.time` (reinstall the schedule after changing the time). |
@@ -401,7 +401,7 @@ Everything you'd want to change is a note or a text file in the vault. Each sett
 **Rules of thumb for scoring**
 - **Too much in Triage?** Lower `thresholds.shortlist` a little, or lower `gate_thresholds.pass` if many jobs wait on an unsure hard rule.
 - **Good jobs in *Archived* › `low_score`?** Lower `thresholds.archive`.
-- **Good jobs in *Archived* › `too_senior`?** The pipeline reads the years an ad asks for and compares them to `max_years_required` in `2-profiles/menuisier/search.md`: raise it. An ad that states no years is never archived for it.
+- **Good jobs in *Archived* › `too_senior`?** The pipeline reads the years an ad asks for and compares them to `max_years_required` in `2-profiles/<profile>/search.md`: raise it. An ad that states no years is never archived for it.
 
 ### How drafts are written
 
@@ -448,12 +448,12 @@ Run from the vault folder. On Windows, use `9-system\pipeline\.venv\Scripts\` in
 | Install / show / remove the web dashboard's service (http://localhost:8080) | `9-system/pipeline/.venv/bin/jobpipe-ui install` (or `show`, `remove`; `--port 8090` for another port) |
 | Start the web dashboard by hand, until you close the terminal | `9-system/pipeline/.venv/bin/jobpipe-ui` |
 | Ask for a new Profile with your documents, or remove one | `9-system/pipeline/.venv/bin/jobpipe-profiles add <name> --file <your CV> --cv fr=<CV PDF to send>` · `9-system/pipeline/.venv/bin/jobpipe-profiles remove <name>` |
-| Redo the anonymous CV after editing `cv--fr.md` | `9-system/pipeline/.venv/bin/jobpipe-anonymise-cv --profile menuisier --language fr` |
+| Redo the anonymous CV after editing `cv--fr.md` | `9-system/pipeline/.venv/bin/jobpipe-anonymise-cv --profile <profile> --language fr` |
 | Look up one company in the register | `9-system/pipeline/.venv/bin/jobpipe-enrich-company --posting-id p-…` |
 | Set a job's Label (Step 2), as you would in Obsidian | `9-system/pipeline/.venv/bin/jobpipe-decide label --posting-id p-… apply` (or `maybe`, `no`, `clear`) |
-| Show a job in Triage under another Profile that found it | `9-system/pipeline/.venv/bin/jobpipe-decide profile --posting-id p-… menuisier` |
+| Show a job in Triage under another Profile that found it | `9-system/pipeline/.venv/bin/jobpipe-decide profile --posting-id p-… <profile>` |
 | Approve, reject or move on an application (Steps 3–5) | `9-system/pipeline/.venv/bin/jobpipe-decide application --posting-id p-… approve` (or `reject-bad-draft`, `reject-bad-fit`, `sent`, `in-discussion`, `close --outcome offer`/`rejected`/`no_reply`/`withdrawn`) |
-| Change one setting, as the web dashboard's switches do (test mode, the schedule time, an agent's model, a source on or off, a scoring number) | `9-system/pipeline/.venv/bin/jobpipe-settings set 3-settings/run.md dry_run true` (also `schedule.time 07:30`; `models.claude sonnet`; `3-settings/sources.md sources.hellowork.enabled true`; `2-profiles/menuisier/scoring.md thresholds.archive 0.4`). It checks the value as the run would and changes only that line of the note. |
+| Change one setting, as the web dashboard's switches do (test mode, the schedule time, an agent's model, a source on or off, a scoring number) | `9-system/pipeline/.venv/bin/jobpipe-settings set 3-settings/run.md dry_run true` (also `schedule.time 07:30`; `models.claude sonnet`; `3-settings/sources.md sources.hellowork.enabled true`; `2-profiles/<profile>/scoring.md thresholds.archive 0.4`). It checks the value as the run would and changes only that line of the note. |
 
 `jobpipe-decide` only sets the property, as typing it in Obsidian does. It refuses a step the guide doesn't allow from where the job or application is now. The next run acts on it (or *Prepare Send packs now*, for applications).
 

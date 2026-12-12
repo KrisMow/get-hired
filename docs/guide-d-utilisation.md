@@ -70,7 +70,7 @@ Les dossiers sont numérotés pour apparaître dans l'ordre où vous en avez bes
 | Dossier | Ce qu'il contient |
 |---|---|
 | `1-bases` | Les Bases. **C'est là que vous travaillez.** |
-| `2-profiles` | Votre note d'identité, et un dossier par Profil (une piste de recherche, comme `menuisier`) : ce que vous cherchez, comment les offres sont notées, vos fichiers de CV. |
+| `2-profiles` | Votre note d'identité, et un dossier par Profil (une piste de recherche ; `<profil>` dans les chemins ci-dessous désigne le nom de son dossier) : ce que vous cherchez, comment les offres sont notées, vos fichiers de CV. |
 | `3-settings` | Les notes de réglages (voir [[#Utilisateurs avancés - où régler les choses]]). |
 | `4-outbox` | Les dossiers d'envoi, prêts à partir. |
 | `docs` | Ce guide et la page [[commencez-ici|Commencez ici]], en français et en anglais. |
@@ -161,7 +161,7 @@ La plus ancienne est en haut. Chaque ligne montre l'offre, son adéquation, l'en
 
 Quand vous validez une candidature, le système prépare un **dossier d'envoi** (Send pack) dans `4-outbox` : un dossier contenant **`message.md`**, avec où l'envoyer (*Apply at* : le lien vers l'annonce, ou *To* : une adresse e-mail), l'objet s'il y en a un, **quel CV joindre**, puis le message avec vos vraies coordonnées.
 
-Le CV n'est pas copié dans le dossier d'envoi. `message.md` renvoie à votre CV actuel dans `2-profiles/menuisier/cv/` (voir [[#Vos versions de CV]]), pour qu'il n'existe qu'une seule copie de chaque version.
+Le CV n'est pas copié dans le dossier d'envoi. `message.md` renvoie à votre CV actuel dans `2-profiles/<profil>/cv/` (voir [[#Vos versions de CV]]), pour qu'il n'existe qu'une seule copie de chaque version.
 
 **Allez à :** `1-bases` › `job-applications` › **Approved**. *Message to send* ouvre `message.md`, *CV to attach* indique quelle version du CV il utilise, et *Job ad* ouvre l'annonce.
 
@@ -248,7 +248,7 @@ Ce que vous pouvez demander :
 - *« Fais le Triage avec moi. »* : elle propose `apply`, `maybe` ou `no` pour chaque offre, avec sa raison, et pose les Labels que vous acceptez.
 - *« Valide la candidature pour … »*, *« Fais-la réécrire »*, *« Je l'ai envoyée »*, *« Clôture-la, c'est non »* : elle enregistre votre décision (étapes 3 à 5).
 - *« Prépare les dossiers d'envoi maintenant »*, *« Récupère HelloWork »*, *« Lance tout »* : elle lance le passage, ou n'importe laquelle de ses étapes.
-- *« Désactive le mode test »*, *« Passe le passage à 8 h 00 »*, *« Mets le Profil menuisier en pause »* : elle change le réglage.
+- *« Désactive le mode test »*, *« Passe le passage à 8 h 00 »*, *« Mets le Profil `<profil>` en pause »* : elle change le réglage.
 - *« Pourquoi le passage n'a pas marché ? »* : elle lit les résumés des passages et les journaux, puis vous dit ce qui n'a pas marché et quoi faire.
 
 > [!info] Ce qu'elle ne fait pas
@@ -343,7 +343,7 @@ Le passage refuse une IA qui ne sait pas se tenir à l'écart de ces fichiers. `
 
 5. **Terminez chaque Profil vous-même** (vous seul pouvez voir ces fichiers) :
    - ouvrez `2-profiles/identity.md` et vérifiez chaque valeur : vos vrais nom, e-mail, téléphone, adresse, liens. Tous les Profils la partagent, et seul le code du système la lit.
-   - placez le CV que vous enverrez dans le dossier `cv/` du Profil, nommé `cv--<langue>--v1--<date du jour>.pdf`, par exemple `2-profiles/menuisier/cv/cv--fr--v1--2026-12-02.pdf`. Chaque dossier d'envoi y renvoie. **Sans lui, aucun dossier d'envoi ne peut être préparé.** Voir [[#Vos versions de CV]]. (Un CV en PDF déposé avec **+ New Profile** y est placé automatiquement.)
+   - placez le CV que vous enverrez dans le dossier `cv/` du Profil, nommé `cv--<langue>--v1--<date du jour>.pdf`, par exemple `2-profiles/<profil>/cv/cv--fr--v1--2026-12-02.pdf`. Chaque dossier d'envoi y renvoie. **Sans lui, aucun dossier d'envoi ne peut être préparé.** Voir [[#Vos versions de CV]]. (Un CV en PDF déposé avec **+ New Profile** y est placé automatiquement.)
    - lisez les fichiers `search.md`, `scoring.md` et `cv/cv_facts--<langue>.md` du Profil, puis réglez `enabled: true` dans son `search.md`.
 
 6. **Activez les sites d'emploi** dans `3-settings/sources.md` (commun à tous les Profils). Welcome to the Jungle et l'APEC sont lus avec un navigateur sans interface, une installation supplémentaire à faire une fois : dans `9-system/pipeline`, lancez `uv sync --locked --extra browser` (et gardez `--extra browser` chaque fois que vous relancez `uv sync`), puis `uv run python -m camoufox fetch`. Les e-mails d'alerte sont désactivés pour l'instant.
@@ -366,7 +366,7 @@ Le passage refuse une IA qui ne sait pas se tenir à l'écart de ces fichiers. `
 
 ## Vos versions de CV
 
-Vos fichiers de CV se trouvent dans le dossier `cv/` de votre Profil (`2-profiles/menuisier/cv/`), un fichier par langue et par version :
+Vos fichiers de CV se trouvent dans le dossier `cv/` de votre Profil (`2-profiles/<profil>/cv/`), un fichier par langue et par version :
 
 ```
 cv--fr--v1--2026-12-01.pdf
@@ -378,7 +378,7 @@ cv--en--v1--2026-12-02.pdf   ← et celui-ci pour les offres en anglais
 - **Pour mettre votre CV à jour**, ajoutez un nouveau fichier avec le numéro suivant et la date du jour. Gardez les anciens : chaque candidature garde la version avec laquelle elle a été envoyée (la colonne *CV to attach*).
 - Les nouveaux dossiers d'envoi utilisent la nouvelle version tout de suite. Les dossiers d'envoi pas encore envoyés sont mis à jour au prochain passage.
 - Un fichier qui n'est pas nommé ainsi (comme `cv.pdf` ou `cv--v2--2026-12-02.pdf`) est ignoré ; le passage le signale sous `cv_errors` avec le nom qu'il devrait avoir.
-- Si vous avez aussi changé le texte de votre CV, mettez à jour `2-profiles/menuisier/cv/source/cv--fr.md` (ou `cv--en.md`) et lancez *Refaire le CV anonyme* (voir [[#Commandes utiles]]), pour que les brouillons en tiennent compte.
+- Si vous avez aussi changé le texte de votre CV, mettez à jour `2-profiles/<profil>/cv/source/cv--fr.md` (ou `cv--en.md`) et lancez *Refaire le CV anonyme* (voir [[#Commandes utiles]]), pour que les brouillons en tiennent compte.
 
 ---
 
@@ -392,8 +392,8 @@ Tout ce que vous voudriez changer est une note ou un fichier texte du coffre. Ch
 
 | Fichier | Ce que vous pouvez régler |
 |---|---|
-| `2-profiles/menuisier/search.md` | `enabled` (mettre le Profil en pause : ses recherches ne sont pas envoyées), les postes visés et les mots-clés, la ville, `radius_km`, `remote`, `max_years_required` pour le contrôle « trop senior », et `queries` : ce que le Profil cherche sur chaque Source (France Travail : `domaines`, `commune` ; HelloWork : `metiers`, `ville` ; Meteojob : `what`, `where` ; Free-Work : `keywords`, `where`, `contracts` facultatif ; Welcome to the Jungle : `metiers`, `ville` ; APEC : `what`, `departement`). Une recherche listée par deux Profils n'est envoyée qu'une fois, et ses offres sont jugées par les deux. |
-| `2-profiles/menuisier/scoring.md` | `weights.must_cov` : le poids, dans la note, de la part des exigences indispensables que remplissent vos faits de CV, à côté de `salary.weight`. `thresholds.shortlist` : le seuil pour rédiger une candidature automatiquement. `thresholds.archive` : le seuil sous lequel une offre est mise de côté. `gate_thresholds` : à quel point Jev doit être sûr qu'une règle stricte échoue avant de mettre une offre de côté (`fail`), et qu'elle passe avant de la laisser passer (`pass`) ; entre les deux, l'offre va au Triage. `esn_penalty`. `poster_type_min_probability` : à quel point Jev doit être sûr avant que sa supposition sur le type d'annonceur soit gardée (sinon elle reste `unknown`). `salary` : objectif et poids. |
+| `2-profiles/<profil>/search.md` | `enabled` (mettre le Profil en pause : ses recherches ne sont pas envoyées), les postes visés et les mots-clés, la ville, `radius_km`, `remote`, `max_years_required` pour le contrôle « trop senior », et `queries` : ce que le Profil cherche sur chaque Source (France Travail : `domaines`, `commune` ; HelloWork : `metiers`, `ville` ; Meteojob : `what`, `where` ; Free-Work : `keywords`, `where`, `contracts` facultatif ; Welcome to the Jungle : `metiers`, `ville` ; APEC : `what`, `departement`). Une recherche listée par deux Profils n'est envoyée qu'une fois, et ses offres sont jugées par les deux. |
+| `2-profiles/<profil>/scoring.md` | `weights.must_cov` : le poids, dans la note, de la part des exigences indispensables que remplissent vos faits de CV, à côté de `salary.weight`. `thresholds.shortlist` : le seuil pour rédiger une candidature automatiquement. `thresholds.archive` : le seuil sous lequel une offre est mise de côté. `gate_thresholds` : à quel point Jev doit être sûr qu'une règle stricte échoue avant de mettre une offre de côté (`fail`), et qu'elle passe avant de la laisser passer (`pass`) ; entre les deux, l'offre va au Triage. `esn_penalty`. `poster_type_min_probability` : à quel point Jev doit être sûr avant que sa supposition sur le type d'annonceur soit gardée (sinon elle reste `unknown`). `salary` : objectif et poids. |
 | `3-settings/jev.md` | Commun à tous les Profils. `jev.enabled: false` envoie tout au Triage. `jev.model` : la version de Jev épinglée. `same_job_min_probability` : à quel point Jev doit être sûr que deux offres ressemblantes sont la même avant de les fusionner (et qu'elles diffèrent avant de les garder séparées ; entre les deux, elles vous sont montrées). |
 | `3-settings/sources.md` | Chaque source activée ou non, commun à tous les Profils. France Travail : `max_offers` (offres retenues lues par passage, toutes recherches confondues) et `card_keep_line` (la probabilité P(oui) de Jev qui garde une carte de recherche, 0,3) ; pour chaque site d'emploi, `max_offers` et `max_pages`. Les libellés Gmail et la profondeur de recherche des alertes et des réponses. |
 | `3-settings/run.md` | `dry_run` (mode test) et `schedule.time` (réinstallez le passage programmé après avoir changé l'heure). |
@@ -403,7 +403,7 @@ Tout ce que vous voudriez changer est une note ou un fichier texte du coffre. Ch
 **Règles empiriques pour la notation**
 - **Trop d'offres au Triage ?** Baissez un peu `thresholds.shortlist`, ou baissez `gate_thresholds.pass` si beaucoup d'offres attendent sur une règle stricte incertaine.
 - **De bonnes offres dans *Archived* › `low_score` ?** Baissez `thresholds.archive`.
-- **De bonnes offres dans *Archived* › `too_senior` ?** Le système lit les années d'expérience demandées par une annonce et les compare à `max_years_required` dans `2-profiles/menuisier/search.md` : augmentez-le. Une annonce qui n'indique aucune durée n'est jamais archivée pour ça.
+- **De bonnes offres dans *Archived* › `too_senior` ?** Le système lit les années d'expérience demandées par une annonce et les compare à `max_years_required` dans `2-profiles/<profil>/search.md` : augmentez-le. Une annonce qui n'indique aucune durée n'est jamais archivée pour ça.
 
 ### Comment les brouillons sont rédigés
 
@@ -450,12 +450,12 @@ Vous pouvez ajouter des colonnes, des filtres et des vues dans Obsidian comme vo
 | Installer / afficher / retirer le service du tableau de bord web (http://localhost:8080) | `9-system/pipeline/.venv/bin/jobpipe-ui install` (ou `show`, `remove` ; `--port 8090` pour un autre port) |
 | Démarrer le tableau de bord web à la main, jusqu'à la fermeture du terminal | `9-system/pipeline/.venv/bin/jobpipe-ui` |
 | Demander un nouveau Profil avec vos documents, ou en supprimer un | `9-system/pipeline/.venv/bin/jobpipe-profiles add <nom> --file <votre CV> --cv fr=<CV en PDF à envoyer>` · `9-system/pipeline/.venv/bin/jobpipe-profiles remove <nom>` |
-| Refaire le CV anonyme après avoir modifié `cv--fr.md` | `9-system/pipeline/.venv/bin/jobpipe-anonymise-cv --profile menuisier --language fr` |
+| Refaire le CV anonyme après avoir modifié `cv--fr.md` | `9-system/pipeline/.venv/bin/jobpipe-anonymise-cv --profile <profil> --language fr` |
 | Chercher une entreprise dans le registre | `9-system/pipeline/.venv/bin/jobpipe-enrich-company --posting-id p-…` |
 | Régler le Label d'une offre (étape 2), comme dans Obsidian | `9-system/pipeline/.venv/bin/jobpipe-decide label --posting-id p-… apply` (ou `maybe`, `no`, `clear`) |
-| Afficher une offre au Triage sous un autre Profil qui l'a trouvée | `9-system/pipeline/.venv/bin/jobpipe-decide profile --posting-id p-… menuisier` |
+| Afficher une offre au Triage sous un autre Profil qui l'a trouvée | `9-system/pipeline/.venv/bin/jobpipe-decide profile --posting-id p-… <profil>` |
 | Valider, refuser ou faire avancer une candidature (étapes 3 à 5) | `9-system/pipeline/.venv/bin/jobpipe-decide application --posting-id p-… approve` (ou `reject-bad-draft`, `reject-bad-fit`, `sent`, `in-discussion`, `close --outcome offer`/`rejected`/`no_reply`/`withdrawn`) |
-| Changer un réglage, comme le font les interrupteurs du tableau de bord web (mode test, heure du passage programmé, modèle d'un agent, source activée ou non, chiffre de notation) | `9-system/pipeline/.venv/bin/jobpipe-settings set 3-settings/run.md dry_run true` (aussi `schedule.time 07:30` ; `models.claude sonnet` ; `3-settings/sources.md sources.hellowork.enabled true` ; `2-profiles/menuisier/scoring.md thresholds.archive 0.4`). Il vérifie la valeur comme le ferait le passage et ne change que cette ligne de la note. |
+| Changer un réglage, comme le font les interrupteurs du tableau de bord web (mode test, heure du passage programmé, modèle d'un agent, source activée ou non, chiffre de notation) | `9-system/pipeline/.venv/bin/jobpipe-settings set 3-settings/run.md dry_run true` (aussi `schedule.time 07:30` ; `models.claude sonnet` ; `3-settings/sources.md sources.hellowork.enabled true` ; `2-profiles/<profil>/scoring.md thresholds.archive 0.4`). Il vérifie la valeur comme le ferait le passage et ne change que cette ligne de la note. |
 
 `jobpipe-decide` ne fait que régler la propriété, comme la taper dans Obsidian. Il refuse une étape que le guide n'autorise pas depuis l'état actuel de l'offre ou de la candidature. Le prochain passage en tient compte (ou *Préparer les dossiers d'envoi maintenant*, pour les candidatures).
 
